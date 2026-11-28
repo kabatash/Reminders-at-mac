@@ -17,6 +17,7 @@
 		72BA70640ED30CDBB6183BBB /* RemindersAtMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0542C84D993E587974F79A6 /* RemindersAtMacApp.swift */; };
 		952987E21BB8577E279B916D /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA9D641398864343404BDCBA /* SettingsWindowController.swift */; };
 		9B02EC7707A2FEA88FDBCDEF /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 367E0AF1A2BDD1D719A86C2E /* AppDelegate.swift */; };
+		A4250CD441F82CE0BCC06DA2 /* DemoData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F95B287EFC5A332C0CD90F48 /* DemoData.swift */; };
 		B02DFD27EC4E502F012A584C /* GeneralTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F79642B6E9E27D6B83A5328 /* GeneralTab.swift */; };
 		B89746F09AE32AB428444043 /* RemindersAtMacCore in Frameworks */ = {isa = PBXBuildFile; productRef = 14B937ADD96EC43DA5FA8225 /* RemindersAtMacCore */; };
 		F2146A4380859362CF64E469 /* ActivityTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA662F5D5634A31859D3F707 /* ActivityTab.swift */; };
@@ -42,6 +43,7 @@
 		E0542C84D993E587974F79A6 /* RemindersAtMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemindersAtMacApp.swift; sourceTree = "<group>"; };
 		EA662F5D5634A31859D3F707 /* ActivityTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityTab.swift; sourceTree = "<group>"; };
 		F29267C8DA5A498F03BA086E /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		F95B287EFC5A332C0CD90F48 /* DemoData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoData.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -70,6 +72,7 @@
 			isa = PBXGroup;
 			children = (
 				367E0AF1A2BDD1D719A86C2E /* AppDelegate.swift */,
+				F95B287EFC5A332C0CD90F48 /* DemoData.swift */,
 				D9858EC7445F44DDF9D5E927 /* MoveToApplications.swift */,
 				E0542C84D993E587974F79A6 /* RemindersAtMacApp.swift */,
 			);
@@ -226,6 +229,7 @@
 				F2146A4380859362CF64E469 /* ActivityTab.swift in Sources */,
 				9B02EC7707A2FEA88FDBCDEF /* AppDelegate.swift in Sources */,
 				F33D7FEB7E53FD87DC70BCE7 /* Components.swift in Sources */,
+				A4250CD441F82CE0BCC06DA2 /* DemoData.swift in Sources */,
 				B02DFD27EC4E502F012A584C /* GeneralTab.swift in Sources */,
 				5642FECAC8142C6E97E734D4 /* ListsTab.swift in Sources */,
 				42182310B0F7A919942BF807 /* MacsTab.swift in Sources */,

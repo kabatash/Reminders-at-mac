@@ -272,6 +272,7 @@ so installing from it is one drag.
 | `-skipLaunchCheck YES` | Development run: no check at launch, never registers the login item (`scripts/build.sh run`). |
 | `-initialTab N` | Open Settings on tab N (0 General … 4 Activity). |
 | `-unregisterLoginItem YES` | Remove this copy's login item and quit. |
+| `-demoData YES` | Show example data for screenshots, held in memory; nothing real is read, written or fired. |
 
 ---
 

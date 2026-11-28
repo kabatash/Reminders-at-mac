@@ -26,6 +26,11 @@ Update Xcode @macbookpro           → only on the MacBook Pro
 Export the video @studio           → only on the Mac Studio
 ```
 
+<p align="center">
+  <img src="docs/images/activity.png" width="410" alt="Activity tab: matching reminders with Will fire, Again in 15 min and From 22:00 badges, and recent history">
+  <img src="docs/images/macs.png" width="410" alt="Macs tab: Anna's MacBook Pro and Mac Studio with their aliases">
+</p>
+
 ## Contents
 
 - [Install](#install)
@@ -82,6 +87,18 @@ The full design, including how the mechanism was tested, is in [docs/DESIGN.md](
 
 "This Mac only" settings stay on each Mac. The rest sync through iCloud.
 
+<details>
+<summary>Screenshots of every tab</summary>
+<br>
+<p>
+  <img src="docs/images/general.png" width="410" alt="General tab">
+  <img src="docs/images/lists.png" width="410" alt="Lists tab">
+  <img src="docs/images/tags.png" width="410" alt="Tags tab with live matching examples">
+  <img src="docs/images/macs.png" width="410" alt="Macs tab">
+  <img src="docs/images/activity.png" width="410" alt="Activity tab">
+</p>
+</details>
+
 ## Build from source
 
 You need **Xcode 26** or later (for the Icon Composer app icon) and
@@ -119,6 +136,9 @@ swift scripts/make-icons.swift "$PWD"     # regenerate the app and menu bar icon
 
 `scripts/build.sh run` starts a *development run*: it doesn't fire reminders at launch and never
 becomes the login item. Unlock and wake still work, and so does **Test now**.
+
+To take screenshots with example data (nothing real is read, written or fired):
+`open RemindersAtMac.app --args -demoData YES -initialTab 4` (tabs 0–4).
 
 ## Use the logic in your own app
 

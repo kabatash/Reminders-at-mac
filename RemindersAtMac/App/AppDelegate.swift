@@ -11,12 +11,15 @@ import os
 ///   login item (scripts/build.sh run passes this).
 /// - `-initialTab N`: open the Settings window on tab N (0 = General … 4 = Activity).
 /// - `-unregisterLoginItem YES`: remove this copy's login item and quit.
+/// - `-demoData YES`: show example data for screenshots (nothing real is read, written or fired).
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "RemindersAtMac", category: "app")
     private var statusItem: NSStatusItem?
     private var settingsWindow: SettingsWindowController?
-    private lazy var engine = Engine(settings: SettingsStore(kvs: makeDefaultKeyValueStore(), thisMacID: ThisMac.id()))
+    private lazy var engine = isDemo ? DemoData.makeEngine()
+        : Engine(settings: SettingsStore(kvs: makeDefaultKeyValueStore(), thisMacID: ThisMac.id()))
+    private var isDemo: Bool { UserDefaults.standard.bool(forKey: "demoData") }
 
     private var isDevelopmentRun: Bool { UserDefaults.standard.bool(forKey: "skipLaunchCheck") }
 
@@ -30,7 +33,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             NSApp.terminate(nil)
             return
         }
-        if !isDevelopmentRun, MoveToApplications.offerIfNeeded() { return }
+        if !isDevelopmentRun, !isDemo, MoveToApplications.offerIfNeeded() { return }
 
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         if let button = item.button {
@@ -49,7 +52,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self?.statusItem?.button?.appearsDisabled = !active
         }
         engine.onNeedsAttention = { [weak self] in self?.showSettings() }
-        engine.start(isDevelopmentRun: isDevelopmentRun)
+        if isDemo { showSettings() } else { engine.start(isDevelopmentRun: isDevelopmentRun) }
     }
 
     /// Opening the app again (Finder, Spotlight) shows Settings.

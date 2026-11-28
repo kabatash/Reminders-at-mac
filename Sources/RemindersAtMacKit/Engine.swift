@@ -21,10 +21,18 @@ public final class Engine {
         public let listTitle: String
         public let due: DateComponents?
         public let status: ReminderStatus
+
+        public init(id: String, title: String, listTitle: String, due: DateComponents?, status: ReminderStatus) {
+            self.id = id
+            self.title = title
+            self.listTitle = listTitle
+            self.due = due
+            self.status = status
+        }
     }
 
     public let settings: SettingsStore
-    public let log = ActivityLog()
+    public let log: ActivityLog
     public let loginItem = LoginItem()
     public private(set) var access = EKEventStore.authorizationStatus(for: .reminder)
     public private(set) var statuses: [StatusRow] = []
@@ -39,9 +47,21 @@ public final class Engine {
     @ObservationIgnored private let service = ReminderService()
     @ObservationIgnored private let monitor = TriggerMonitor()
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
+    /// Showing fixed preview data: never read Reminders.
+    @ObservationIgnored private var isPreview = false
 
-    public init(settings: SettingsStore) {
+    public init(settings: SettingsStore, log: ActivityLog = ActivityLog()) {
         self.settings = settings
+        self.log = log
+    }
+
+    /// Shows fixed data instead of reading Reminders, for SwiftUI previews and screenshots.
+    /// Don't call ``start(isDevelopmentRun:)`` on an engine used this way.
+    public func showPreviewData(lists: [ListInfo], statuses: [StatusRow]) {
+        isPreview = true
+        access = .fullAccess
+        self.lists = lists
+        self.statuses = statuses
     }
 
     /// Starts everything. `isDevelopmentRun` (a rebuild launched from a script/Xcode) skips the
@@ -107,6 +127,7 @@ public final class Engine {
 
     /// Re-reads access, lists and statuses.
     public func refresh() async {
+        guard !isPreview else { return }
         access = EKEventStore.authorizationStatus(for: .reminder)
         onActiveChange(hasAccess && settings.local.enabled)
         lists = await service.availableLists()
