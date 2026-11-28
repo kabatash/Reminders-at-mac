@@ -30,11 +30,11 @@ echo "Signing with Developer ID and submitting for notarization…"
 xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportOptionsPlist "$OUT/ExportOptions.plist" \
   -exportPath "$OUT/export" -allowProvisioningUpdates -quiet
 echo "Waiting for notarization…"
-for i in $(seq 1 60); do
+for i in $(seq 1 220); do
   if xcodebuild -exportNotarizedApp -archivePath "$ARCHIVE" -exportPath "$OUT/notarized" -quiet 2>/dev/null; then
     break
   fi
-  [ "$i" = 60 ] && { echo "Notarization not finished after 30 min"; exit 1; }
+  [ "$i" = 220 ] && { echo "Notarization not finished after 110 min"; exit 1; }
   sleep 30
 done
 APP="$OUT/notarized/RemindersAtMac.app"

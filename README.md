@@ -12,3 +12,14 @@ Build output goes to `~/Library/Developer/Xcode/DerivedData` (CLI builds in `Rem
 - Terminal: `scripts/build.sh run` (or `scripts/build.sh test`).
 
 If you add or rename files, regenerate the project with `xcodegen generate` (the build script does this for you).
+`scripts/build.sh run` launches with `-skipLaunchCheck YES`, so rebuilding doesn't fire reminders.
+
+## Release (for running on other Macs)
+`scripts/release.sh` archives, signs with Developer ID, notarizes with the Apple account signed in to Xcode
+(no extra passwords), staples, and puts `RemindersAtMac-<version>.zip` in `~/Claude/RemindersAtMac`
+(iCloud) — the app only, never build intermediates. On each Mac, unzip and move `RemindersAtMac.app`
+to Applications. Notarization can take a while the first time.
+
+## Icons
+`swift scripts/make-icons.swift "$PWD"` regenerates the app icon (`RemindersAtMac/Resources/AppIcon.icon`,
+an Icon Composer file) and the menu bar template icon from the geometry in that script.
