@@ -1,0 +1,12 @@
+# Mac clutter
+.DS_Store
+
+# Xcode per-user settings (window layout, breakpoints) and build output
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+
+# Swift Package Manager caches
+.swiftpm/
+.build/

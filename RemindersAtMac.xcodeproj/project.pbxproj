@@ -1,0 +1,459 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0611F022B1CFB16174689B77 /* SmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5AF35AA65CEC90A0F406075 /* SmokeTests.swift */; };
+		1AC34534482C1547FB2D7B30 /* FireSpike.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACB7FE8931CB5A680CA5DD50 /* FireSpike.swift */; };
+		1C4EDA8505A13F7C8BDDDE2A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7C142314A9DDAA249DAA3296 /* Assets.xcassets */; };
+		6D69B6D122C20B5649F8FAAA /* FireSpikeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7EB2090E8A837C3498722E /* FireSpikeView.swift */; };
+		72BA70640ED30CDBB6183BBB /* RemindersAtMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0542C84D993E587974F79A6 /* RemindersAtMacApp.swift */; };
+		9B02EC7707A2FEA88FDBCDEF /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 367E0AF1A2BDD1D719A86C2E /* AppDelegate.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3536FCA4E1AA02E0C3863C04 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 89A40B421597FA3F0B53ADF2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C6EAAE45923D59EF3D06456D;
+			remoteInfo = RemindersAtMac;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		31F976558A3BDCCE02848E1C /* RemindersAtMacTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RemindersAtMacTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		367E0AF1A2BDD1D719A86C2E /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		4AC9DCF9ED90BE271376C4B1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		663F622AC4DE4DF67463C446 /* RemindersAtMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RemindersAtMac.entitlements; sourceTree = "<group>"; };
+		7C142314A9DDAA249DAA3296 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		ACB7FE8931CB5A680CA5DD50 /* FireSpike.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FireSpike.swift; sourceTree = "<group>"; };
+		C964310950D9587C6A018BC7 /* RemindersAtMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RemindersAtMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DD7EB2090E8A837C3498722E /* FireSpikeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FireSpikeView.swift; sourceTree = "<group>"; };
+		E0542C84D993E587974F79A6 /* RemindersAtMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemindersAtMacApp.swift; sourceTree = "<group>"; };
+		E5AF35AA65CEC90A0F406075 /* SmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		09EEE179D445C6EC0DC1BC9E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				7C142314A9DDAA249DAA3296 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		326F2F83A31F15B5FBCE8993 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				367E0AF1A2BDD1D719A86C2E /* AppDelegate.swift */,
+				E0542C84D993E587974F79A6 /* RemindersAtMacApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		39C623231B3A88B30509E69E /* RemindersAtMacTests */ = {
+			isa = PBXGroup;
+			children = (
+				E5AF35AA65CEC90A0F406075 /* SmokeTests.swift */,
+			);
+			path = RemindersAtMacTests;
+			sourceTree = "<group>";
+		};
+		623A5999D4D8FCE243F0021C /* RemindersAtMac */ = {
+			isa = PBXGroup;
+			children = (
+				4AC9DCF9ED90BE271376C4B1 /* Info.plist */,
+				663F622AC4DE4DF67463C446 /* RemindersAtMac.entitlements */,
+				326F2F83A31F15B5FBCE8993 /* App */,
+				09EEE179D445C6EC0DC1BC9E /* Resources */,
+				B7DF4C413FCD914A35F8A43B /* Spike */,
+			);
+			path = RemindersAtMac;
+			sourceTree = "<group>";
+		};
+		B038367C05FE8A4613A7492C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C964310950D9587C6A018BC7 /* RemindersAtMac.app */,
+				31F976558A3BDCCE02848E1C /* RemindersAtMacTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B7DF4C413FCD914A35F8A43B /* Spike */ = {
+			isa = PBXGroup;
+			children = (
+				ACB7FE8931CB5A680CA5DD50 /* FireSpike.swift */,
+				DD7EB2090E8A837C3498722E /* FireSpikeView.swift */,
+			);
+			path = Spike;
+			sourceTree = "<group>";
+		};
+		F7BF19950114CF9AF52D99D2 = {
+			isa = PBXGroup;
+			children = (
+				623A5999D4D8FCE243F0021C /* RemindersAtMac */,
+				39C623231B3A88B30509E69E /* RemindersAtMacTests */,
+				B038367C05FE8A4613A7492C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		493E86528AADD0042C786883 /* RemindersAtMacTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 346C621EC7192FAC3F0888BF /* Build configuration list for PBXNativeTarget "RemindersAtMacTests" */;
+			buildPhases = (
+				298ABD11948DC2645BC8645D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6C9167862F5B6A50B2D82216 /* PBXTargetDependency */,
+			);
+			name = RemindersAtMacTests;
+			packageProductDependencies = (
+			);
+			productName = RemindersAtMacTests;
+			productReference = 31F976558A3BDCCE02848E1C /* RemindersAtMacTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C6EAAE45923D59EF3D06456D /* RemindersAtMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 618DD9314D4181FBAB32C911 /* Build configuration list for PBXNativeTarget "RemindersAtMac" */;
+			buildPhases = (
+				288770067BB20ABE1674D22C /* Sources */,
+				29DE1DF4F52E7C02F7A32831 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RemindersAtMac;
+			packageProductDependencies = (
+			);
+			productName = RemindersAtMac;
+			productReference = C964310950D9587C6A018BC7 /* RemindersAtMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		89A40B421597FA3F0B53ADF2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					493E86528AADD0042C786883 = {
+						DevelopmentTeam = 8M4GSS4MCJ;
+					};
+					C6EAAE45923D59EF3D06456D = {
+						DevelopmentTeam = 8M4GSS4MCJ;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 2A60E12648D34E7C1D526687 /* Build configuration list for PBXProject "RemindersAtMac" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = F7BF19950114CF9AF52D99D2;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B038367C05FE8A4613A7492C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C6EAAE45923D59EF3D06456D /* RemindersAtMac */,
+				493E86528AADD0042C786883 /* RemindersAtMacTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		29DE1DF4F52E7C02F7A32831 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1C4EDA8505A13F7C8BDDDE2A /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		288770067BB20ABE1674D22C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B02EC7707A2FEA88FDBCDEF /* AppDelegate.swift in Sources */,
+				1AC34534482C1547FB2D7B30 /* FireSpike.swift in Sources */,
+				6D69B6D122C20B5649F8FAAA /* FireSpikeView.swift in Sources */,
+				72BA70640ED30CDBB6183BBB /* RemindersAtMacApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		298ABD11948DC2645BC8645D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0611F022B1CFB16174689B77 /* SmokeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6C9167862F5B6A50B2D82216 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C6EAAE45923D59EF3D06456D /* RemindersAtMac */;
+			targetProxy = 3536FCA4E1AA02E0C3863C04 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0AFBFBCBA47B33A0DAB21353 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.kabatash.RemindersAtMacTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RemindersAtMac.app/Contents/MacOS/RemindersAtMac";
+			};
+			name = Release;
+		};
+		1EEE4E5CEF3D860639C57732 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 8M4GSS4MCJ;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		270D02FE624DC89CD71D2790 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = RemindersAtMac/RemindersAtMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RemindersAtMac/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.kabatash.RemindersAtMac;
+				PRODUCT_NAME = RemindersAtMac;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		3A1076E36E4116D21806CA1E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = RemindersAtMac/RemindersAtMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RemindersAtMac/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.kabatash.RemindersAtMac;
+				PRODUCT_NAME = RemindersAtMac;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		764C8ADF1D67B464A6FD90D3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 8M4GSS4MCJ;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		F87EDB0DA02A693653CF7ACB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.kabatash.RemindersAtMacTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RemindersAtMac.app/Contents/MacOS/RemindersAtMac";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2A60E12648D34E7C1D526687 /* Build configuration list for PBXProject "RemindersAtMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1EEE4E5CEF3D860639C57732 /* Debug */,
+				764C8ADF1D67B464A6FD90D3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		346C621EC7192FAC3F0888BF /* Build configuration list for PBXNativeTarget "RemindersAtMacTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F87EDB0DA02A693653CF7ACB /* Debug */,
+				0AFBFBCBA47B33A0DAB21353 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		618DD9314D4181FBAB32C911 /* Build configuration list for PBXNativeTarget "RemindersAtMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				270D02FE624DC89CD71D2790 /* Debug */,
+				3A1076E36E4116D21806CA1E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 89A40B421597FA3F0B53ADF2 /* Project object */;
+}
