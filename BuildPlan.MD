@@ -75,6 +75,8 @@ Then the runtime pieces:
 
 **Done when:** changing a shared setting on Mac A shows up on Mac B; cooldown/enabled stay per-Mac.
 
+🟡 Built 28 Nov 2026 — 49 unit tests pass (incl. two-Mac sync against an in-memory store). Real two-Mac iCloud check pending (needs the MacBook running a build).
+
 ## Phase 4 — UI
 
 Match the mockup tab by tab.

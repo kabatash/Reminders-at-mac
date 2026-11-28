@@ -82,6 +82,23 @@ actor ReminderService {
         }
     }
 
+    /// All Reminders lists on this Mac, grouped by account then title.
+    func availableLists() -> [ListInfo] {
+        guard Self.hasAccess else { return [] }
+        return store.calendars(for: .reminder).map { calendar in
+            ListInfo(ref: ListRef(listTitle: calendar.title, accountTitle: calendar.source?.title ?? ""),
+                     colorHex: Self.hex(calendar.cgColor),
+                     isLocal: calendar.source?.sourceType == .local)
+        }
+        .sorted { ($0.ref.accountTitle, $0.ref.listTitle) < ($1.ref.accountTitle, $1.ref.listTitle) }
+    }
+
+    private static func hex(_ color: CGColor?) -> String? {
+        guard let color, let srgb = color.converted(to: CGColorSpace(name: CGColorSpace.sRGB)!, intent: .defaultIntent, options: nil),
+              let c = srgb.components, c.count >= 3 else { return nil }
+        return String(format: "#%02X%02X%02X", Int(c[0] * 255), Int(c[1] * 255), Int(c[2] * 255))
+    }
+
     /// Matching reminders and their status, for the Activity tab.
     func statuses(config: CheckConfig, now: Date = .now) async -> [(ReminderSnapshot, ReminderStatus)] {
         let qualifier = config.qualifier

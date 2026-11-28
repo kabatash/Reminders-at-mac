@@ -12,34 +12,26 @@ final class Engine {
         let status: ReminderStatus
     }
 
-    /// Phase 2: defaults plus a few per-Mac overrides; Phase 3 replaces this with SettingsStore.
-    var config: CheckConfig {
-        didSet { saveDebugOverrides(); Task { await refreshStatuses() } }
-    }
+    let settings: SettingsStore
+    let log = ActivityLog()
     private(set) var hasAccess = ReminderService.hasAccess
     private(set) var statuses: [StatusRow] = []
-    let log = ActivityLog()
+    private(set) var lists: [ListInfo] = []
 
-    private let service = ReminderService()
-    private let monitor = TriggerMonitor()
-    private var storeObserver: NSObjectProtocol?
+    @ObservationIgnored private let service = ReminderService()
+    @ObservationIgnored private let monitor = TriggerMonitor()
+    @ObservationIgnored private var storeObserver: NSObjectProtocol?
 
-    init() {
-        var config = CheckConfig()
-        config.thisMacAliases = ThisMac.derivedAliases
-        let defaults = UserDefaults.standard
-        if defaults.object(forKey: "debug.delayMinutes") != nil {
-            config.delayMinutes = defaults.integer(forKey: "debug.delayMinutes")
-        }
-        if let raw = defaults.string(forKey: "debug.dueRule"), let rule = DueRule(rawValue: raw) {
-            config.dueRule = rule
-        }
-        self.config = config
+    init(settings: SettingsStore) {
+        self.settings = settings
     }
 
     func start() {
-        monitor.delayMinutes = { [weak self] in self?.config.delayMinutes ?? 3 }
-        monitor.isEnabled = { [weak self] in self?.config.enabled ?? false }
+        settings.onChange = { [weak self] in Task { await self?.refresh() } }
+        settings.start(name: ThisMac.computerName, model: ThisMac.model, networkName: ThisMac.localHostName)
+
+        monitor.delayMinutes = { [weak self] in self?.settings.shared.delayMinutes ?? 3 }
+        monitor.isEnabled = { [weak self] in self?.settings.local.enabled ?? false }
         monitor.onCheck = { [weak self] trigger, at, delayed in
             await self?.check(trigger: trigger, at: at, delayed: delayed)
         }
@@ -47,12 +39,12 @@ final class Engine {
             self?.log.add(ActivityEntry(date: at, trigger: trigger, outcome: "Cancelled — \(reason.rawValue)", fired: []))
         }
         storeObserver = NotificationCenter.default.addObserver(forName: .EKEventStoreChanged, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { _ = Task { await self?.refreshStatuses() } }
+            MainActor.assumeIsolated { _ = Task { await self?.refresh() } }
         }
         Task {
             hasAccess = await service.requestAccess()
             await service.resumeCleanup()
-            await refreshStatuses()
+            await refresh()
             monitor.start()
         }
     }
@@ -61,15 +53,17 @@ final class Engine {
         monitor.testNow()
     }
 
-    func refreshStatuses() async {
+    func refresh() async {
         hasAccess = ReminderService.hasAccess
-        statuses = await service.statuses(config: config).map {
+        lists = await service.availableLists()
+        statuses = await service.statuses(config: settings.checkConfig).map {
             StatusRow(id: $0.0.id, title: $0.0.title, status: $0.1)
         }
     }
 
     private func check(trigger: Trigger, at: Date, delayed: Int) async {
-        let outcome = await service.runCheck(config: config)
+        guard settings.local.enabled || trigger == .testNow else { return }
+        let outcome = await service.runCheck(config: settings.checkConfig)
         let wait = delayed == 0 ? "Immediately" : "After \(delayed) min"
         var notes: [String] = []
         if !outcome.skipped.isEmpty { notes.append("\(outcome.skipped.count) more not fired (limit \(ReminderService.maxPerCheck) per check)") }
@@ -78,11 +72,6 @@ final class Engine {
                               outcome: outcome.noAccess ? "No Reminders access" : wait,
                               fired: outcome.fired,
                               note: notes.isEmpty ? nil : notes.joined(separator: ". ")))
-        await refreshStatuses()
-    }
-
-    private func saveDebugOverrides() {
-        UserDefaults.standard.set(config.delayMinutes, forKey: "debug.delayMinutes")
-        UserDefaults.standard.set(config.dueRule.rawValue, forKey: "debug.dueRule")
+        await refresh()
     }
 }

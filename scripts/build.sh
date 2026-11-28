@@ -15,6 +15,6 @@ xcodebuild -project RemindersAtMac.xcodeproj -scheme RemindersAtMac -configurati
   -derivedDataPath "$DERIVED" -destination 'platform=macOS' -allowProvisioningUpdates -allowProvisioningDeviceRegistration -quiet "$ACTION"
 if [ "${1:-}" = "run" ]; then
   APP="$DERIVED/Build/Products/Debug/RemindersAtMac.app"
-  pkill -x RemindersAtMac 2>/dev/null || true
+  pkill -x RemindersAtMac 2>/dev/null && sleep 1 || true
   open "$APP"
 fi

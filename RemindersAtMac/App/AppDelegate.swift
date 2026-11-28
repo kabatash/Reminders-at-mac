@@ -7,7 +7,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let logger = Logger(subsystem: "com.kabatash.RemindersAtMac", category: "app")
     private var statusItem: NSStatusItem?
     private var window: NSWindow?
-    private let engine = Engine()
+    private let engine = Engine(settings: SettingsStore(kvs: UbiquitousKeyValueStore(), thisMacID: ThisMac.id()))
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Unit tests run inside the app: don't start watching or firing reminders there.

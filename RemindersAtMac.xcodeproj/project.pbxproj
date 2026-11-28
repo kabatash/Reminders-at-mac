@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		0611F022B1CFB16174689B77 /* SmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5AF35AA65CEC90A0F406075 /* SmokeTests.swift */; };
+		08F1EB2995A8C91A7626DC12 /* SettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5F15D46E681190ED93F95B9 /* SettingsTests.swift */; };
+		09DD875A7D198B3B28E80D92 /* KeyValueStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3AB266D2B7ADDABD66A6820 /* KeyValueStore.swift */; };
 		105F7567048B9B6351D4CFAA /* CoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8483ABDB2160EC763FB07240 /* CoreTests.swift */; };
 		1C4EDA8505A13F7C8BDDDE2A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7C142314A9DDAA249DAA3296 /* Assets.xcassets */; };
 		1E93268ADA42EAAE50974F7F /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ECD26C06B4957AD982D9351 /* Engine.swift */; };
@@ -18,11 +20,13 @@
 		6AD36FB5D7D22EEFBB586F49 /* TagParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = C48D9760A1062176C1F11AE6 /* TagParser.swift */; };
 		72BA70640ED30CDBB6183BBB /* RemindersAtMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0542C84D993E587974F79A6 /* RemindersAtMacApp.swift */; };
 		7D9C362E9434C03CD092BC85 /* TriggerGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC7755F181D87F13EB21AEC /* TriggerGate.swift */; };
+		9897F5C31EF7B29904D7FBC9 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EEA9EB78CB1818959A8D785 /* Settings.swift */; };
 		9B02EC7707A2FEA88FDBCDEF /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 367E0AF1A2BDD1D719A86C2E /* AppDelegate.swift */; };
 		A62060B97E1F5A903B143399 /* TriggerMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D35AF4AA2C5C6CDB81762D2 /* TriggerMonitor.swift */; };
 		A8FB1BE1152084C078214C6B /* EngineDebugView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76167DF1B721BAA442B15B77 /* EngineDebugView.swift */; };
 		AD0F496BEBF27EC870EA123B /* Qualifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = F070BC187D300DE11E3FA568 /* Qualifier.swift */; };
 		BD7DB02F43633AADF6169DD3 /* AliasDeriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AE21232F8BAA0A079682D13 /* AliasDeriver.swift */; };
+		BE2C49F0A0354F55148AC12C /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C5903F2F7D7EA604471D448 /* SettingsStore.swift */; };
 		CB83ED9CCFB0C9D8198770FD /* CheckConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2654521A79B18F2E22CB37F6 /* CheckConfig.swift */; };
 		F1C2109197D2B0DC38432969 /* Cooldown.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECBDE4B7A28F39BFDA4F58E6 /* Cooldown.swift */; };
 		F9EA9A21C84A130D5ECACDB8 /* ReminderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1027C77D74D7630FBB5E1AC /* ReminderService.swift */; };
@@ -39,8 +43,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0C5903F2F7D7EA604471D448 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
 		0D35AF4AA2C5C6CDB81762D2 /* TriggerMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriggerMonitor.swift; sourceTree = "<group>"; };
 		2654521A79B18F2E22CB37F6 /* CheckConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckConfig.swift; sourceTree = "<group>"; };
+		2EEA9EB78CB1818959A8D785 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
 		31F976558A3BDCCE02848E1C /* RemindersAtMacTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RemindersAtMacTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		367E0AF1A2BDD1D719A86C2E /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		36DB85EAE1B441325DA986DB /* DueRule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DueRule.swift; sourceTree = "<group>"; };
@@ -56,9 +62,11 @@
 		8483ABDB2160EC763FB07240 /* CoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreTests.swift; sourceTree = "<group>"; };
 		B1027C77D74D7630FBB5E1AC /* ReminderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderService.swift; sourceTree = "<group>"; };
 		C48D9760A1062176C1F11AE6 /* TagParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagParser.swift; sourceTree = "<group>"; };
+		C5F15D46E681190ED93F95B9 /* SettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTests.swift; sourceTree = "<group>"; };
 		C964310950D9587C6A018BC7 /* RemindersAtMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RemindersAtMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E0542C84D993E587974F79A6 /* RemindersAtMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemindersAtMacApp.swift; sourceTree = "<group>"; };
 		E1DEC4E201C83F9BDFA5AFC2 /* Matcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Matcher.swift; sourceTree = "<group>"; };
+		E3AB266D2B7ADDABD66A6820 /* KeyValueStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyValueStore.swift; sourceTree = "<group>"; };
 		E5AF35AA65CEC90A0F406075 /* SmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeTests.swift; sourceTree = "<group>"; };
 		ECBDE4B7A28F39BFDA4F58E6 /* Cooldown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cooldown.swift; sourceTree = "<group>"; };
 		F070BC187D300DE11E3FA568 /* Qualifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Qualifier.swift; sourceTree = "<group>"; };
@@ -86,6 +94,7 @@
 			isa = PBXGroup;
 			children = (
 				8483ABDB2160EC763FB07240 /* CoreTests.swift */,
+				C5F15D46E681190ED93F95B9 /* SettingsTests.swift */,
 				E5AF35AA65CEC90A0F406075 /* SmokeTests.swift */,
 			);
 			path = RemindersAtMacTests;
@@ -114,6 +123,7 @@
 				36DB85EAE1B441325DA986DB /* DueRule.swift */,
 				E1DEC4E201C83F9BDFA5AFC2 /* Matcher.swift */,
 				F070BC187D300DE11E3FA568 /* Qualifier.swift */,
+				2EEA9EB78CB1818959A8D785 /* Settings.swift */,
 				C48D9760A1062176C1F11AE6 /* TagParser.swift */,
 				7DC7755F181D87F13EB21AEC /* TriggerGate.swift */,
 			);
@@ -151,7 +161,9 @@
 			children = (
 				57D9BEEA5BF7CE645FCCA9A5 /* ActivityLog.swift */,
 				5ECD26C06B4957AD982D9351 /* Engine.swift */,
+				E3AB266D2B7ADDABD66A6820 /* KeyValueStore.swift */,
 				B1027C77D74D7630FBB5E1AC /* ReminderService.swift */,
+				0C5903F2F7D7EA604471D448 /* SettingsStore.swift */,
 				6C561D6DF71F55608618E731 /* ThisMac.swift */,
 				0D35AF4AA2C5C6CDB81762D2 /* TriggerMonitor.swift */,
 			);
@@ -259,10 +271,13 @@
 				3DD91D24CE80A1514FBF064E /* DueRule.swift in Sources */,
 				1E93268ADA42EAAE50974F7F /* Engine.swift in Sources */,
 				A8FB1BE1152084C078214C6B /* EngineDebugView.swift in Sources */,
+				09DD875A7D198B3B28E80D92 /* KeyValueStore.swift in Sources */,
 				2062EEB6C8D11BF56B70D9CA /* Matcher.swift in Sources */,
 				AD0F496BEBF27EC870EA123B /* Qualifier.swift in Sources */,
 				F9EA9A21C84A130D5ECACDB8 /* ReminderService.swift in Sources */,
 				72BA70640ED30CDBB6183BBB /* RemindersAtMacApp.swift in Sources */,
+				9897F5C31EF7B29904D7FBC9 /* Settings.swift in Sources */,
+				BE2C49F0A0354F55148AC12C /* SettingsStore.swift in Sources */,
 				6AD36FB5D7D22EEFBB586F49 /* TagParser.swift in Sources */,
 				2F5FEE32C0A841F4C6000ABD /* ThisMac.swift in Sources */,
 				7D9C362E9434C03CD092BC85 /* TriggerGate.swift in Sources */,
@@ -275,6 +290,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				105F7567048B9B6351D4CFAA /* CoreTests.swift in Sources */,
+				08F1EB2995A8C91A7626DC12 /* SettingsTests.swift in Sources */,
 				0611F022B1CFB16174689B77 /* SmokeTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

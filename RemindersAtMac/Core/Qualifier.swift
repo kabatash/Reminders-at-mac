@@ -17,6 +17,15 @@ struct ListRef: Codable, Hashable, Sendable {
     let accountTitle: String
 }
 
+/// A Reminders list as shown in the Lists tab.
+struct ListInfo: Identifiable, Hashable, Sendable {
+    var id: ListRef { ref }
+    let ref: ListRef
+    let colorHex: String?
+    /// "On My Mac" list — exists on this Mac only.
+    let isLocal: Bool
+}
+
 /// Where a reminder stands on this Mac right now (drives firing and the Activity tab).
 enum ReminderStatus: Equatable, Sendable {
     case willFire

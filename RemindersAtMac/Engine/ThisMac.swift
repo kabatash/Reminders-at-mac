@@ -1,4 +1,6 @@
+import CryptoKit
 import Foundation
+import IOKit
 import SystemConfiguration
 
 /// Facts about the Mac we're running on.
@@ -13,11 +15,34 @@ enum ThisMac {
         (SCDynamicStoreCopyLocalHostName(nil) as String?) ?? ""
     }
 
-    /// Phase 2: the derived default alias + network name. Phase 3 adds user-edited aliases from the registry.
-    static var derivedAliases: [String] {
-        var aliases = [AliasDeriver.defaultAlias(computerName: computerName)]
-        let network = AliasDeriver.networkAlias(localHostName: localHostName)
-        if !network.isEmpty, !aliases.contains(network) { aliases.append(network) }
-        return aliases.filter { !$0.isEmpty }
+    /// Hardware model identifier, e.g. "Mac16,11".
+    static var model: String {
+        var size = 0
+        sysctlbyname("hw.model", nil, &size, nil, 0)
+        guard size > 0 else { return "Mac" }
+        var buffer = [CChar](repeating: 0, count: size)
+        sysctlbyname("hw.model", &buffer, &size, nil, 0)
+        return String(decoding: buffer.prefix { $0 != 0 }.map(UInt8.init(bitPattern:)), as: UTF8.self)
+    }
+
+    /// Stable ID for this Mac: the hardware UUID, hashed (so the raw UUID never leaves the Mac).
+    /// Falls back to a UUID generated once and kept in UserDefaults.
+    static func id(defaults: UserDefaults = .standard) -> String {
+        if let uuid = platformUUID() {
+            let digest = SHA256.hash(data: Data("com.kabatash.RemindersAtMac:\(uuid)".utf8))
+            return digest.prefix(8).map { String(format: "%02x", $0) }.joined()
+        }
+        if let saved = defaults.string(forKey: "macID.fallback") { return saved }
+        let generated = UUID().uuidString.replacingOccurrences(of: "-", with: "").prefix(16).lowercased()
+        defaults.set(generated, forKey: "macID.fallback")
+        return generated
+    }
+
+    private static func platformUUID() -> String? {
+        let service = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("IOPlatformExpertDevice"))
+        guard service != 0 else { return nil }
+        defer { IOObjectRelease(service) }
+        return IORegistryEntryCreateCFProperty(service, kIOPlatformUUIDKey as CFString, kCFAllocatorDefault, 0)?
+            .takeRetainedValue() as? String
     }
 }
