@@ -131,6 +131,8 @@ Match the mockup tab by tab.
 
 For running on more than one Mac: Product › Archive → **Developer ID** export → notarise (`xcrun notarytool`) → staple. Optionally a simple `scripts/release.sh`. Copy the release build (not build intermediates) to the synced `~/Claude` folder if that's how Paper Diary did it.
 
+✅ Done 28 Nov 2026 — `scripts/release.sh` (Developer ID via Xcode's cloud signing, notarized with the Xcode account, stapled) → `~/Claude/RemindersAtMac/RemindersAtMac-<version>.zip`. 1.0 (build 3) installed in /Applications on the Mac mini; Launch at login follows the installed copy.
+
 ---
 
 ## Decisions already made
