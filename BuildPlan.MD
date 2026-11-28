@@ -106,6 +106,14 @@ Match the mockup tab by tab.
 - Make sure cleanup never removes an alarm that isn't ours (match date ±1 s and our record).
 - Logging review; no crashes when iCloud is signed out (fall back to local-only settings).
 
+✅ Done 28 Nov 2026:
+- Completed/deleted between check and fire → skipped quietly (not reported as a failure).
+- List renamed → each Mac remembers list IDs and follows the rename in the shared choice; a deleted list is kept in case it returns.
+- Reminders access revoked → checks and cleanup pause; alarm records are kept and cleaned once access is back.
+- Clock/time zone → cooldown never exceeds its window, cleanup runs at once if the clock went back, statuses refresh on clock/zone/day change.
+- Cap of 10 per check with the rest noted in Activity; cleanup only removes our alarm (date ±1 s + record) and accepts Reminders having removed it.
+- iCloud signed out → KVS keeps working locally. Logs keep titles private.
+
 ## Phase 7 — Test checklist (real devices)
 
 - [ ] Unlock with delay 0 / 3 min; lock before delay elapses → cancelled.

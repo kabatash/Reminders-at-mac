@@ -31,6 +31,7 @@
 		A62060B97E1F5A903B143399 /* TriggerMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D35AF4AA2C5C6CDB81762D2 /* TriggerMonitor.swift */; };
 		AD0F496BEBF27EC870EA123B /* Qualifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = F070BC187D300DE11E3FA568 /* Qualifier.swift */; };
 		B02DFD27EC4E502F012A584C /* GeneralTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F79642B6E9E27D6B83A5328 /* GeneralTab.swift */; };
+		B2D383F55531AC77E912363C /* HardeningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 710F35036782C0BBF59945B5 /* HardeningTests.swift */; };
 		BD7DB02F43633AADF6169DD3 /* AliasDeriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AE21232F8BAA0A079682D13 /* AliasDeriver.swift */; };
 		BE2C49F0A0354F55148AC12C /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C5903F2F7D7EA604471D448 /* SettingsStore.swift */; };
 		CB83ED9CCFB0C9D8198770FD /* CheckConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2654521A79B18F2E22CB37F6 /* CheckConfig.swift */; };
@@ -67,6 +68,7 @@
 		663F622AC4DE4DF67463C446 /* RemindersAtMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RemindersAtMac.entitlements; sourceTree = "<group>"; };
 		680DEF6F8DB08FD2C21A3BD6 /* LoginItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItem.swift; sourceTree = "<group>"; };
 		6C561D6DF71F55608618E731 /* ThisMac.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThisMac.swift; sourceTree = "<group>"; };
+		710F35036782C0BBF59945B5 /* HardeningTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HardeningTests.swift; sourceTree = "<group>"; };
 		7C142314A9DDAA249DAA3296 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7DC7755F181D87F13EB21AEC /* TriggerGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriggerGate.swift; sourceTree = "<group>"; };
 		8347AC36F0EA6B8BBE15C70F /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
@@ -111,6 +113,7 @@
 			isa = PBXGroup;
 			children = (
 				8483ABDB2160EC763FB07240 /* CoreTests.swift */,
+				710F35036782C0BBF59945B5 /* HardeningTests.swift */,
 				C5F15D46E681190ED93F95B9 /* SettingsTests.swift */,
 				E5AF35AA65CEC90A0F406075 /* SmokeTests.swift */,
 			);
@@ -322,6 +325,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				105F7567048B9B6351D4CFAA /* CoreTests.swift in Sources */,
+				B2D383F55531AC77E912363C /* HardeningTests.swift in Sources */,
 				08F1EB2995A8C91A7626DC12 /* SettingsTests.swift in Sources */,
 				0611F022B1CFB16174689B77 /* SmokeTests.swift in Sources */,
 			);

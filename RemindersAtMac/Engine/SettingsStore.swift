@@ -139,6 +139,28 @@ final class SettingsStore {
         shared = s
     }
 
+    /// Follow renamed lists: each Mac remembers the calendar ID of every monitored list; if a monitored
+    /// list disappears but its ID now has another title, the shared choice is updated to the new name.
+    func reconcileLists(_ available: [ListInfo]) {
+        var ids = (defaults.dictionary(forKey: "listIDs") as? [String: String]) ?? [:]   // id → "account\u{1F}title"
+        func key(_ ref: ListRef) -> String { ref.accountTitle + "\u{1F}" + ref.listTitle }
+        let byID = Dictionary(available.map { ($0.calendarID, $0.ref) }, uniquingKeysWith: { a, _ in a })
+        let current = Set(available.map(\.ref))
+        var lists = shared.monitoredLists
+        var renamed = false
+        for (index, ref) in lists.enumerated() where !current.contains(ref) {
+            if let id = ids.first(where: { $0.value == key(ref) })?.key, let now = byID[id], !lists.contains(now) {
+                logger.notice("List renamed: \(ref.listTitle, privacy: .private) → \(now.listTitle, privacy: .private)")
+                lists[index] = now
+                renamed = true
+            }
+        }
+        if renamed { shared.monitoredLists = lists }
+        for info in available where !info.calendarID.isEmpty { ids[info.calendarID] = key(info.ref) }
+        ids = ids.filter { byID[$0.key] != nil }
+        defaults.set(ids, forKey: "listIDs")
+    }
+
     // MARK: Storage
 
     private func save(_ mac: MacRecord) {

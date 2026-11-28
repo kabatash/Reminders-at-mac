@@ -21,6 +21,8 @@ struct ListRef: Codable, Hashable, Sendable {
 struct ListInfo: Identifiable, Hashable, Sendable {
     var id: ListRef { ref }
     let ref: ListRef
+    /// EventKit's identifier on this Mac (differs between Macs; used only to follow renames).
+    var calendarID: String = ""
     let colorHex: String?
     /// "On My Mac" list — exists on this Mac only.
     let isLocal: Bool

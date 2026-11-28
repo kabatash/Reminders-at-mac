@@ -87,6 +87,7 @@ actor ReminderService {
         guard Self.hasAccess else { return [] }
         return store.calendars(for: .reminder).map { calendar in
             ListInfo(ref: ListRef(listTitle: calendar.title, accountTitle: calendar.source?.title ?? ""),
+                     calendarID: calendar.calendarIdentifier,
                      colorHex: Self.hex(calendar.cgColor),
                      isLocal: calendar.source?.sourceType == .local)
         }
@@ -128,7 +129,8 @@ actor ReminderService {
                     outcome.fired.append(reminder.title)
                     scheduleCleanup(record)
                 } else {
-                    outcome.failed.append(reminder.title)
+                    // Completed or deleted since we fetched it: nothing to do.
+                    logger.notice("Skipped \(reminder.id, privacy: .public): gone or completed before firing")
                 }
             } catch {
                 logger.error("Fire failed for \(reminder.title, privacy: .private): \(error.localizedDescription, privacy: .public)")
@@ -164,14 +166,15 @@ actor ReminderService {
 
     /// Remove every recorded alarm whose time is up.
     private func sweep(now: Date) {
-        for record in records where now.timeIntervalSince(record.firedAt) >= Self.cleanupAfter {
+        guard Self.hasAccess else { return }   // keep records until access is back
+        for record in records where Self.isDue(record, now: now) {
             cleanup(record)
         }
     }
 
     private func scheduleCleanup(_ record: AlarmRecord) {
         guard scheduledCleanups.insert(record).inserted else { return }
-        let delay = max(0, record.firedAt.addingTimeInterval(Self.cleanupAfter).timeIntervalSinceNow)
+        let delay = min(Self.cleanupAfter, max(0, record.firedAt.addingTimeInterval(Self.cleanupAfter).timeIntervalSinceNow))
         Task {
             try? await Task.sleep(for: .seconds(delay))
             self.cleanup(record)
@@ -180,8 +183,20 @@ actor ReminderService {
 
     /// Removes only the alarm whose date matches our record (±1 s). Never touches anything else.
     /// Reminders may already have deleted it (e.g. when its notification was dismissed) — that counts as done.
+    /// Time to remove: 10 min after firing, or right away if the clock has gone back past the fire time.
+    static func isDue(_ record: AlarmRecord, now: Date) -> Bool {
+        let age = now.timeIntervalSince(record.firedAt)
+        return age >= cleanupAfter || age < -60
+    }
+
     private func cleanup(_ record: AlarmRecord) {
         guard records.contains(record) else { return }
+        guard Self.hasAccess else {
+            // Without access every reminder looks deleted; keep the record and retry later.
+            scheduledCleanups.remove(record)
+            logger.notice("Cleanup postponed: no Reminders access")
+            return
+        }
         defer { persist() }
         guard let reminder = store.calendarItem(withIdentifier: record.reminderID) as? EKReminder else {
             records.removeAll { $0 == record }

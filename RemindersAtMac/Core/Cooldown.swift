@@ -7,7 +7,9 @@ struct CooldownTable: Codable, Equatable, Sendable {
     /// Seconds left before `id` may fire again, or nil if it may fire now.
     func remaining(for id: String, now: Date, minutes: Int) -> TimeInterval? {
         guard let last = lastFired[id] else { return nil }
-        let left = last.addingTimeInterval(TimeInterval(minutes * 60)).timeIntervalSince(now)
+        let window = TimeInterval(minutes * 60)
+        // Never more than the full window, even if the clock has gone backwards since `last`.
+        let left = min(window, last.addingTimeInterval(window).timeIntervalSince(now))
         return left > 0 ? left : nil
     }
 

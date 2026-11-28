@@ -53,6 +53,12 @@ final class Engine {
         observers.append(NotificationCenter.default.addObserver(forName: .EKEventStoreChanged, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { _ = Task { await self?.refresh() } }
         })
+        // Date, time or time zone changed: "From …" times and due checks move.
+        for name in [Notification.Name.NSSystemClockDidChange, .NSSystemTimeZoneDidChange, .NSCalendarDayChanged] {
+            observers.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { _ = Task { await self?.refresh() } }
+            })
+        }
         // Coming back from System Settings: pick up a newly granted access or login-item approval.
         observers.append(NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
@@ -90,6 +96,7 @@ final class Engine {
         access = EKEventStore.authorizationStatus(for: .reminder)
         onActiveChange(hasAccess && settings.local.enabled)
         lists = await service.availableLists()
+        if !lists.isEmpty { settings.reconcileLists(lists) }
         statuses = await service.statuses(config: settings.checkConfig).map {
             StatusRow(id: $0.0.id, title: $0.0.title, listTitle: $0.0.listTitle, due: $0.0.due, status: $0.1)
         }
