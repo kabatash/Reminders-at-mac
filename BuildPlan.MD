@@ -23,6 +23,8 @@ Work happens on the Mac in a local Claude Code session (`claude remote-control` 
 
 **Done when:** an empty menu bar app builds, runs, and shows a status item.
 
+✅ Done 28 Nov 2026.
+
 ## Phase 1 — Spike: prove the fire mechanism ⚠️ decision gate
 
 A throwaway "Fire test" button that, for a hand-picked reminder:
@@ -38,6 +40,8 @@ Check by hand and write down the results:
 - [ ] Reaches the iPhone/Watch (and how late). Try 15 s, 30 s, 60 s lead times.
 - [ ] Unforgotten (Mac/iPhone) picks it up.
 - [ ] Does Reminders show a date on an undated reminder while the alarm exists? Is the reminder left exactly as it was after removal?
+
+**Result (28 Nov 2026):** ✅ fires for undated, date-only and dated reminders; Unforgotten → Watch on time; reminder unchanged after cleanup. Mac banner is Notification-Centre-only for overdue reminders whose own alert is outstanding — accepted (see DESIGN §1.3). Mechanism agreed with Rob: plain temporary alarm, no fallback.
 
 If undated reminders don't fire, implement the **fallback** (temporary due date, restored at cleanup — DESIGN §1.3) and re-test. **Agree the mechanism with the user before Phase 2.**
 
