@@ -69,7 +69,7 @@ final class FireSpike {
     func reload() {
         guard EKEventStore.authorizationStatus(for: .reminder) == .fullAccess else { return }
         let predicate = store.predicateForIncompleteReminders(withDueDateStarting: nil, ending: nil, calendars: nil)
-        store.fetchReminders(matching: predicate) { [weak self] reminders in
+        store.fetchReminders(matching: predicate) { @Sendable [weak self] reminders in
             let list = (reminders ?? []).map { r in
                 Item(id: r.calendarItemIdentifier, label: Self.label(for: r))
             }.sorted { $0.label.localizedCaseInsensitiveCompare($1.label) == .orderedAscending }
@@ -172,7 +172,7 @@ final class FireSpike {
         }
     }
 
-    private static func label(for r: EKReminder) -> String {
+    nonisolated private static func label(for r: EKReminder) -> String {
         let due: String
         if let c = r.dueDateComponents {
             due = c.hour == nil ? "due \(dateOnly(c))" : "due \(dateOnly(c)) \(String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0))"
@@ -182,12 +182,12 @@ final class FireSpike {
         return "\(r.title ?? "(no title)")  —  \(r.calendar?.title ?? "?") · \(due)"
     }
 
-    private static func dateOnly(_ c: DateComponents) -> String {
+    nonisolated private static func dateOnly(_ c: DateComponents) -> String {
         String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
     }
 
     /// Fields we care about staying untouched.
-    private static func snapshot(_ r: EKReminder) -> String {
+    nonisolated private static func snapshot(_ r: EKReminder) -> String {
         let due = r.dueDateComponents.map { c in
             dateOnly(c) + (c.hour.map { String(format: " %02d:%02d", $0, c.minute ?? 0) } ?? " (date only)")
         } ?? "none"
@@ -201,7 +201,7 @@ final class FireSpike {
             + " | completed=\(r.isCompleted) | recurrence=\(r.recurrenceRules?.count ?? 0) | notes=\(r.notes?.count ?? 0) chars"
     }
 
-    private static func time(_ d: Date) -> String {
+    nonisolated private static func time(_ d: Date) -> String {
         d.formatted(date: .omitted, time: .standard)
     }
 }
