@@ -1,3 +1,5 @@
+import RemindersAtMacCore
+import RemindersAtMacKit
 import SwiftUI
 
 struct ListsTab: View {

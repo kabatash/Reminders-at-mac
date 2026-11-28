@@ -1,3 +1,5 @@
+import RemindersAtMacCore
+import RemindersAtMacKit
 import SwiftUI
 
 struct MacsTab: View {
@@ -34,7 +36,7 @@ struct MacsTab: View {
                 }
                 Section {
                 } footer: {
-                    Text("New Macs get a default alias from their name with the owner and spaces removed, e.g. “Rob’s MacBook Pro” → @macbookpro. The grey network name always matches. Matching ignores case.")
+                    Text("New Macs get a default alias from their name with the owner and spaces removed, e.g. “Anna’s MacBook Pro” → @macbookpro. The grey network name always matches. Matching ignores case.")
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }

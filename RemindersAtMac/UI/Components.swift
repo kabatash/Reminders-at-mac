@@ -1,3 +1,5 @@
+import RemindersAtMacCore
+import RemindersAtMacKit
 import SwiftUI
 
 /// Small grey capsule, e.g. "This Mac only".
@@ -49,9 +51,12 @@ struct Captioned: View {
 
 /// Footer shown on every tab.
 struct SettingsFooter: View {
+    let engine: Engine
     var body: some View {
         HStack {
-            Label("Settings synced with iCloud across your Macs", systemImage: "icloud")
+            Label(engine.settings.isSynced ? "Settings synced with iCloud across your Macs"
+                                           : "Settings stored on this Mac only (this build has no iCloud)",
+                  systemImage: engine.settings.isSynced ? "icloud" : "internaldrive")
                 .font(.caption).foregroundStyle(.secondary)
             Spacer()
             Button("Quit Reminders@mac") { NSApp.terminate(nil) }
@@ -98,7 +103,7 @@ struct TabPage<Content: View>: View {
             AccessBanner(engine: engine)
             content
             Divider()
-            SettingsFooter()
+            SettingsFooter(engine: engine)
         }
         .frame(width: 620, height: 640)
     }

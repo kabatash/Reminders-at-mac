@@ -21,20 +21,6 @@
                ReferencedContainer = "container:RemindersAtMac.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
-         <BuildActionEntry
-            buildForTesting = "YES"
-            buildForRunning = "NO"
-            buildForProfiling = "NO"
-            buildForArchiving = "NO"
-            buildForAnalyzing = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "493E86528AADD0042C786883"
-               BuildableName = "RemindersAtMacTests.xctest"
-               BlueprintName = "RemindersAtMacTests"
-               ReferencedContainer = "container:RemindersAtMac.xcodeproj">
-            </BuildableReference>
-         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -58,10 +44,21 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "493E86528AADD0042C786883"
-               BuildableName = "RemindersAtMacTests.xctest"
-               BlueprintName = "RemindersAtMacTests"
-               ReferencedContainer = "container:RemindersAtMac.xcodeproj">
+               BlueprintIdentifier = "RemindersAtMacCoreTests"
+               BuildableName = "RemindersAtMacCoreTests"
+               BlueprintName = "RemindersAtMacCoreTests"
+               ReferencedContainer = "container:.">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "RemindersAtMacKitTests"
+               BuildableName = "RemindersAtMacKitTests"
+               BlueprintName = "RemindersAtMacKitTests"
+               ReferencedContainer = "container:.">
             </BuildableReference>
          </TestableReference>
       </Testables>

@@ -1,29 +1,43 @@
+# XcodeGen spec for the Reminders@mac app. Regenerate the project with `xcodegen generate`
+# (scripts/build.sh does it for you). The logic lives in the Swift package at the repo root
+# (Package.swift → Sources/RemindersAtMacCore, Sources/RemindersAtMacKit); this target is the UI.
+#
+# Signing, bundle ID and entitlements come from Config/Signing.xcconfig (+ optional
+# Config/Local.xcconfig), so they are deliberately NOT set here.
 name: RemindersAtMac
 options:
-  bundleIdPrefix: com.kabatash
   deploymentTarget:
     macOS: "14.0"
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    DEVELOPMENT_TEAM: 8M4GSS4MCJ
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "3"
+    CURRENT_PROJECT_VERSION: "4"
+packages:
+  RemindersAtMac:
+    path: .
 targets:
   RemindersAtMac:
     type: application
     platform: macOS
+    configFiles:
+      Debug: Config/Signing.xcconfig
+      Release: Config/Signing.xcconfig
     sources:
       - path: RemindersAtMac
+    dependencies:
+      - package: RemindersAtMac
+        product: RemindersAtMacCore
+      - package: RemindersAtMac
+        product: RemindersAtMacKit
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.kabatash.RemindersAtMac
         PRODUCT_NAME: RemindersAtMac
-        CODE_SIGN_STYLE: Automatic
         ENABLE_HARDENED_RUNTIME: YES
         GENERATE_INFOPLIST_FILE: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_NSHumanReadableCopyright: "Copyright © 2026 Robert Lee. MIT License."
     info:
       path: RemindersAtMac/Info.plist
       properties:
@@ -31,29 +45,12 @@ targets:
         LSUIElement: true
         NSRemindersFullAccessUsageDescription: "Reminders@mac reads reminders tagged @mac and adds a short alarm so they alert you when you sit down at this Mac."
         NSRemindersUsageDescription: "Reminders@mac reads reminders tagged @mac and adds a short alarm so they alert you when you sit down at this Mac."
-    entitlements:
-      path: RemindersAtMac/RemindersAtMac.entitlements
-      properties:
-        com.apple.security.app-sandbox: true
-        com.apple.security.personal-information.calendars: true
-        com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier)
-  RemindersAtMacTests:
-    type: bundle.unit-test
-    platform: macOS
-    sources:
-      - path: RemindersAtMacTests
-    dependencies:
-      - target: RemindersAtMac
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.kabatash.RemindersAtMacTests
-        GENERATE_INFOPLIST_FILE: YES
 schemes:
   RemindersAtMac:
     build:
       targets:
         RemindersAtMac: all
-        RemindersAtMacTests: [test]
     test:
       targets:
-        - RemindersAtMacTests
+        - package: RemindersAtMac/RemindersAtMacCoreTests
+        - package: RemindersAtMac/RemindersAtMacKitTests

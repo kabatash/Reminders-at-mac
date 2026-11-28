@@ -1,0 +1,12 @@
+// Copy to Config/Local.xcconfig (git-ignored) to sign with your own Apple Developer team.
+// This turns on iCloud settings sync and lets scripts/release.sh make a notarized build.
+
+// Your 10-character Team ID (developer.apple.com › Account › Membership details).
+DEVELOPMENT_TEAM = ABCDE12345
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = Apple Development
+
+// A bundle ID under your own name: the iCloud store is tied to it, and IDs are unique per team.
+APP_BUNDLE_ID = com.example.RemindersAtMac
+
+CODE_SIGN_ENTITLEMENTS = RemindersAtMac/Entitlements/RemindersAtMac-iCloud.entitlements

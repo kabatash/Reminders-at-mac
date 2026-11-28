@@ -10,3 +10,9 @@ build/
 # Swift Package Manager caches
 .swiftpm/
 .build/
+
+# Personal signing settings
+Config/Local.xcconfig
+
+# Release output
+dist/
