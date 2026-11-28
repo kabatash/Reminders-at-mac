@@ -5,7 +5,7 @@ import Foundation
 struct SharedSettings: Codable, Equatable, Sendable {
     var delayMinutes = 3
     var dueRule = DueRule.onlyOnceDue
-    var monitorAllLists = false
+    var monitorAllLists = true
     var monitoredLists: [ListRef] = []
     var genericTags = ["@mac", "@computer"]
     var searchNotes = false
@@ -63,10 +63,15 @@ enum MacRegistry {
                          networkName: String, now: Date) -> (record: MacRecord, changed: Bool) {
         guard var record = existing else {
             let alias = AliasDeriver.defaultAlias(computerName: name)
-            return (MacRecord(id: id, name: name, model: model, aliases: alias.isEmpty ? [] : [alias],
+            let network = AliasDeriver.networkAlias(localHostName: networkName)
+            let aliases = alias.isEmpty || alias == network ? [] : [alias]
+            return (MacRecord(id: id, name: name, model: model, aliases: aliases,
                               networkName: networkName, lastSeen: now), true)
         }
         var changed = false
+        // The network name always matches, so an alias equal to it is just a duplicate chip.
+        let network = AliasDeriver.networkAlias(localHostName: networkName)
+        if record.aliases.contains(network) { record.aliases.removeAll { $0 == network }; changed = true }
         if record.name != name { record.name = name; changed = true }
         if record.model != model { record.model = model; changed = true }
         if record.networkName != networkName { record.networkName = networkName; changed = true }

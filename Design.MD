@@ -115,8 +115,8 @@ Apple doesn't expose the list of Macs on an Apple ID, so each Mac running the ap
 | Wait after unlocking | 3 min | Shared |
 | Don't repeat the same reminder for (cooldown) | 30 min | **This Mac** |
 | Due-date rule | Only once due | Shared |
-| Monitor all lists | Off | Shared |
-| Monitored lists | (none until chosen) | Shared — stored as `{listTitle, accountTitle}` because `calendarIdentifier` can differ between Macs |
+| Monitor all lists | **On** | Shared |
+| Monitored lists | (used when "all" is off; turning "all" off starts with every list ticked) | Shared — stored as `{listTitle, accountTitle}` because `calendarIdentifier` can differ between Macs |
 | Generic tags | `@mac`, `@computer` | Shared |
 | Look for tags in Notes | Off | Shared (Title always on) |
 | Mac registry + aliases | auto | Shared |

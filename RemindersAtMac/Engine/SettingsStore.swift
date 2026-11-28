@@ -119,10 +119,24 @@ final class SettingsStore {
         shared.monitorAllLists || shared.monitoredLists.contains(list)
     }
 
-    func setMonitored(_ list: ListRef, _ on: Bool) {
-        var lists = shared.monitoredLists.filter { $0 != list }
-        if on { lists.append(list) }
-        shared.monitoredLists = lists
+    /// Turning "all" off starts from every list ticked, so what's shown never jumps.
+    func setMonitorAll(_ on: Bool, available: [ListRef]) {
+        var s = shared
+        s.monitorAllLists = on
+        if !on { s.monitoredLists = available }
+        shared = s
+    }
+
+    /// Ticking/unticking a list while "all" is on switches "all" off, keeping every other list ticked.
+    func setMonitored(_ list: ListRef, _ on: Bool, available: [ListRef]) {
+        var s = shared
+        if s.monitorAllLists {
+            s.monitorAllLists = false
+            s.monitoredLists = available
+        }
+        s.monitoredLists.removeAll { $0 == list }
+        if on { s.monitoredLists.append(list) }
+        shared = s
     }
 
     // MARK: Storage

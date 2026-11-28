@@ -63,20 +63,21 @@ private struct ListsTab: View {
 
     var body: some View {
         let settings = engine.settings
+        let available = engine.lists.map(\.ref)
         Form {
-            Toggle("Monitor all lists", isOn: Bindable(settings).shared.monitorAllLists)
+            Toggle("Monitor all lists", isOn: Binding(get: { settings.shared.monitorAllLists },
+                                                       set: { settings.setMonitorAll($0, available: available) }))
             ForEach(Dictionary(grouping: engine.lists, by: \.ref.accountTitle).sorted { $0.key < $1.key }, id: \.key) { account, lists in
                 Section(account) {
                     ForEach(lists) { list in
                         Toggle(isOn: Binding(get: { settings.isMonitored(list.ref) },
-                                             set: { settings.setMonitored(list.ref, $0) })) {
+                                             set: { settings.setMonitored(list.ref, $0, available: available) })) {
                             HStack {
                                 Circle().fill(Color(hex: list.colorHex)).frame(width: 10, height: 10)
                                 Text(list.ref.listTitle)
                                 if list.isLocal { Text("This Mac only").font(.caption).foregroundStyle(.secondary) }
                             }
                         }
-                        .disabled(settings.shared.monitorAllLists)
                     }
                 }
             }
@@ -100,9 +101,13 @@ private struct TagsTab: View {
                             .buttonStyle(.borderless)
                     }
                 }
-                HStack {
-                    TextField("Add tag, e.g. @desk", text: $newTag).onSubmit(add)
+                HStack(spacing: 4) {
+                    Text("@").foregroundStyle(.secondary)
+                    TextField("new tag, e.g. desk", text: $newTag)
+                        .textFieldStyle(.roundedBorder).labelsHidden().frame(maxWidth: 200)
+                        .onSubmit(add)
                     Button("Add", action: add).disabled(TagParser.normalise(newTag).isEmpty)
+                    Spacer()
                 }
             }
             Section("Look for tags in") {
@@ -151,15 +156,20 @@ private struct MacsTab: View {
                             }
                             .padding(.horizontal, 6).background(.blue.opacity(0.15), in: Capsule())
                         }
-                        if !mac.networkName.isEmpty {
+                        let network = TagParser.normalise(mac.networkName)
+                        if !network.isEmpty, !mac.aliases.contains(network) {
                             Text("@" + TagParser.normalise(mac.networkName)).padding(.horizontal, 6)
                                 .background(.gray.opacity(0.2), in: Capsule()).foregroundStyle(.secondary)
                         }
                     }
-                    HStack {
-                        TextField("Add alias", text: Binding(get: { newAlias[mac.id, default: ""] }, set: { newAlias[mac.id] = $0 }))
+                    HStack(spacing: 4) {
+                        Text("Add alias  @").foregroundStyle(.secondary)
+                        TextField("e.g. desk", text: Binding(get: { newAlias[mac.id, default: ""] }, set: { newAlias[mac.id] = $0 }))
+                            .textFieldStyle(.roundedBorder).labelsHidden().frame(maxWidth: 160)
                             .onSubmit { add(to: mac.id) }
                         Button("Add") { add(to: mac.id) }
+                            .disabled(TagParser.normalise(newAlias[mac.id, default: ""]).isEmpty)
+                        Spacer()
                         if mac.id != settings.thisMacID {
                             Button("Forget this Mac", role: .destructive) { settings.forgetMac(mac.id) }
                         }

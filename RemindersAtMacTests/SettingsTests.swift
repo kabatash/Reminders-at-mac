@@ -6,7 +6,7 @@ final class SharedSettingsTests: XCTestCase {
         let s = SharedSettings()
         XCTAssertEqual(s.delayMinutes, 3)
         XCTAssertEqual(s.dueRule, .onlyOnceDue)
-        XCTAssertFalse(s.monitorAllLists)
+        XCTAssertTrue(s.monitorAllLists)
         XCTAssertEqual(s.monitoredLists, [])
         XCTAssertEqual(s.genericTags, ["@mac", "@computer"])
         XCTAssertFalse(s.searchNotes)
@@ -53,12 +53,26 @@ final class MacRegistryTests: XCTestCase {
     }
 
     func testRenameIsWritten() {
-        let existing = MacRegistry.register(existing: nil, id: "a", name: "Old", model: "M", networkName: "Old", now: now).record
-        let renamed = MacRegistry.register(existing: existing, id: "a", name: "New", model: "M", networkName: "New",
+        let existing = MacRegistry.register(existing: nil, id: "a", name: "Old Mac", model: "M", networkName: "Old-Net", now: now).record
+        let renamed = MacRegistry.register(existing: existing, id: "a", name: "New Mac", model: "M", networkName: "New-Net",
                                            now: now.addingTimeInterval(60))
         XCTAssertTrue(renamed.changed)
-        XCTAssertEqual(renamed.record.name, "New")
-        XCTAssertEqual(renamed.record.aliases, ["old"], "user-visible aliases aren't rewritten on rename")
+        XCTAssertEqual(renamed.record.name, "New Mac")
+        XCTAssertEqual(renamed.record.aliases, ["oldmac"], "user-visible aliases aren't rewritten on rename")
+    }
+
+    func testAliasSameAsNetworkNameNotDuplicated() {
+        let new = MacRegistry.register(existing: nil, id: "a", name: "MacBook Pro", model: "",
+                                       networkName: "MacBook-Pro", now: now).record
+        XCTAssertEqual(new.aliases, [])
+        XCTAssertEqual(new.matchingAliases, ["macbookpro"])
+        // An existing record with the duplicate is tidied up.
+        var old = new
+        old.aliases = ["macbookpro", "desk"]
+        let tidied = MacRegistry.register(existing: old, id: "a", name: "MacBook Pro", model: "",
+                                          networkName: "MacBook-Pro", now: now.addingTimeInterval(60))
+        XCTAssertTrue(tidied.changed)
+        XCTAssertEqual(tidied.record.aliases, ["desk"])
     }
 
     func testConflicts() {
@@ -150,16 +164,47 @@ final class SettingsStoreTests: XCTestCase {
         XCTAssertEqual(reopened.local, LocalSettings(enabled: false, cooldownMinutes: 15))
     }
 
-    func testMonitoredLists() {
+    let home = ListRef(listTitle: "Home", accountTitle: "iCloud")
+    let work = ListRef(listTitle: "Work", accountTitle: "iCloud")
+    let local = ListRef(listTitle: "Desk", accountTitle: "On My Mac")
+    var all: [ListRef] { [home, work, local] }
+
+    func testAllListsByDefault() {
         let store = SettingsStore(kvs: MemoryKeyValueStore(), defaults: makeDefaults(), thisMacID: "a")
-        let home = ListRef(listTitle: "Home", accountTitle: "iCloud")
-        XCTAssertFalse(store.isMonitored(home))
-        store.setMonitored(home, true)
-        XCTAssertTrue(store.isMonitored(home))
-        XCTAssertEqual(store.checkConfig.monitoredLists, [home])
-        store.setMonitored(home, false)
-        XCTAssertFalse(store.isMonitored(home))
-        store.shared.monitorAllLists = true
-        XCTAssertTrue(store.isMonitored(home))
+        XCTAssertTrue(store.shared.monitorAllLists)
+        XCTAssertTrue(all.allSatisfy(store.isMonitored))
+    }
+
+    func testTurningAllOffStartsWithEveryListTicked() {
+        let store = SettingsStore(kvs: MemoryKeyValueStore(), defaults: makeDefaults(), thisMacID: "a")
+        store.setMonitorAll(false, available: all)
+        XCTAssertFalse(store.shared.monitorAllLists)
+        XCTAssertTrue(all.allSatisfy(store.isMonitored))
+        store.setMonitored(work, false, available: all)
+        XCTAssertEqual(all.map(store.isMonitored), [true, false, true])
+        // All on and off again: back to everything ticked, matching what was shown while "all" was on.
+        store.setMonitorAll(true, available: all)
+        XCTAssertTrue(all.allSatisfy(store.isMonitored))
+        store.setMonitorAll(false, available: all)
+        XCTAssertTrue(all.allSatisfy(store.isMonitored))
+    }
+
+    func testUntickingWhileAllOnSwitchesAllOff() {
+        let store = SettingsStore(kvs: MemoryKeyValueStore(), defaults: makeDefaults(), thisMacID: "a")
+        store.setMonitored(home, false, available: all)
+        XCTAssertFalse(store.shared.monitorAllLists)
+        XCTAssertEqual(all.map(store.isMonitored), [false, true, true])
+        XCTAssertEqual(Set(store.checkConfig.monitoredLists), [work, local])
+        store.setMonitored(home, true, available: all)
+        XCTAssertEqual(all.map(store.isMonitored), [true, true, true])
+    }
+
+    func testListChoiceSyncs() {
+        let cloud = MemoryKeyValueStore()
+        let macA = SettingsStore(kvs: cloud, defaults: makeDefaults(), thisMacID: "a")
+        let macB = SettingsStore(kvs: cloud, defaults: makeDefaults(), thisMacID: "b")
+        macA.setMonitored(home, false, available: all)
+        macB.reloadFromCloud(reason: 0)
+        XCTAssertEqual(all.map(macB.isMonitored), [false, true, true])
     }
 }
