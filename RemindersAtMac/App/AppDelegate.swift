@@ -1,4 +1,5 @@
 import AppKit
+import ServiceManagement
 import SwiftUI
 import os
 
@@ -12,6 +13,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Unit tests run inside the app: don't start watching or firing reminders there.
         guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
+        // `open RemindersAtMac.app --args -unregisterLoginItem YES`: remove this copy's login item and quit.
+        if UserDefaults.standard.bool(forKey: "unregisterLoginItem") {
+            try? SMAppService.mainApp.unregister()
+            logger.notice("Unregistered login item for \(Bundle.main.bundlePath, privacy: .public)")
+            NSApp.terminate(nil)
+            return
+        }
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         if let button = item.button {
             let image = NSImage(named: "MenuBarIcon")

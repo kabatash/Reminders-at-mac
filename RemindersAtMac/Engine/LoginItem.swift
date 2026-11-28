@@ -13,7 +13,8 @@ final class LoginItem {
     var isOn: Bool { status == .enabled || status == .requiresApproval }
     var needsApproval: Bool { status == .requiresApproval }
 
-    func set(_ on: Bool) {
+    func set(_ on: Bool, defaults: UserDefaults = .standard) {
+        defaults.set(on, forKey: "loginItem.wanted")
         do {
             if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
         } catch {
@@ -24,11 +25,13 @@ final class LoginItem {
 
     func refresh() { status = SMAppService.mainApp.status }
 
-    /// Default is on (DESIGN §3): turn it on the first time the app runs on this Mac.
+    /// Default is on (DESIGN §3). Remembers what the user wants, so a copy moved to (or reinstalled in)
+    /// Applications registers itself. Development runs (`-skipLaunchCheck YES`) never register.
     func applyDefault(defaults: UserDefaults = .standard) {
-        guard !defaults.bool(forKey: "loginItem.initialised") else { refresh(); return }
-        defaults.set(true, forKey: "loginItem.initialised")
-        set(true)
+        refresh()
+        guard !defaults.bool(forKey: "skipLaunchCheck") else { return }
+        let wanted = defaults.object(forKey: "loginItem.wanted") as? Bool ?? true
+        if wanted, status == .notRegistered { set(true, defaults: defaults) }
     }
 
     func openSystemSettings() { SMAppService.openSystemSettingsLoginItems() }
