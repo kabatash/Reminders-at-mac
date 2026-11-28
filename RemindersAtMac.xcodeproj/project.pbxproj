@@ -11,6 +11,7 @@
 		08F1EB2995A8C91A7626DC12 /* SettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5F15D46E681190ED93F95B9 /* SettingsTests.swift */; };
 		09DD875A7D198B3B28E80D92 /* KeyValueStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3AB266D2B7ADDABD66A6820 /* KeyValueStore.swift */; };
 		105F7567048B9B6351D4CFAA /* CoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8483ABDB2160EC763FB07240 /* CoreTests.swift */; };
+		17DE5AE1DDD4CF71C58B9B4D /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = F29267C8DA5A498F03BA086E /* AppIcon.icon */; };
 		1C4EDA8505A13F7C8BDDDE2A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7C142314A9DDAA249DAA3296 /* Assets.xcassets */; };
 		1E93268ADA42EAAE50974F7F /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ECD26C06B4957AD982D9351 /* Engine.swift */; };
 		2062EEB6C8D11BF56B70D9CA /* Matcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1DEC4E201C83F9BDFA5AFC2 /* Matcher.swift */; };
@@ -70,12 +71,14 @@
 		E5AF35AA65CEC90A0F406075 /* SmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeTests.swift; sourceTree = "<group>"; };
 		ECBDE4B7A28F39BFDA4F58E6 /* Cooldown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cooldown.swift; sourceTree = "<group>"; };
 		F070BC187D300DE11E3FA568 /* Qualifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Qualifier.swift; sourceTree = "<group>"; };
+		F29267C8DA5A498F03BA086E /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
 		09EEE179D445C6EC0DC1BC9E /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				F29267C8DA5A498F03BA086E /* AppIcon.icon */,
 				7C142314A9DDAA249DAA3296 /* Assets.xcassets */,
 			);
 			path = Resources;
@@ -252,6 +255,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				17DE5AE1DDD4CF71C58B9B4D /* AppIcon.icon in Resources */,
 				1C4EDA8505A13F7C8BDDDE2A /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

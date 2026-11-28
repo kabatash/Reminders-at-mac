@@ -14,14 +14,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         if let button = item.button {
-            let image = NSImage(systemSymbolName: "at", accessibilityDescription: "Reminders@mac")
+            let image = NSImage(named: "MenuBarIcon")
             image?.isTemplate = true
+            image?.accessibilityDescription = "Reminders@mac"
             button.image = image
             button.target = self
             button.action = #selector(statusItemClicked)
         }
         statusItem = item
         logger.notice("Launched")
+        // Dimmed when disabled on this Mac or without Reminders access (DESIGN §4.1).
+        engine.onActiveChange = { [weak self] active in
+            self?.statusItem?.button?.appearsDisabled = !active
+        }
         engine.start()
     }
 

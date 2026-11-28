@@ -18,6 +18,8 @@ final class Engine {
     private(set) var statuses: [StatusRow] = []
     private(set) var lists: [ListInfo] = []
 
+    /// Called with false when the menu bar icon should look dimmed.
+    @ObservationIgnored var onActiveChange: (Bool) -> Void = { _ in }
     @ObservationIgnored private let service = ReminderService()
     @ObservationIgnored private let monitor = TriggerMonitor()
     @ObservationIgnored private var storeObserver: NSObjectProtocol?
@@ -55,6 +57,7 @@ final class Engine {
 
     func refresh() async {
         hasAccess = ReminderService.hasAccess
+        onActiveChange(hasAccess && settings.local.enabled)
         lists = await service.availableLists()
         statuses = await service.statuses(config: settings.checkConfig).map {
             StatusRow(id: $0.0.id, title: $0.0.title, status: $0.1)
