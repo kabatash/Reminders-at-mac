@@ -9,7 +9,7 @@ struct FireSpikeView: View {
             Text("Reminders access: \(spike.accessText)").font(.callout).foregroundStyle(.secondary)
 
             Form {
-                Picker("Reminder", selection: $spike.selectedID) {
+                Picker("Reminder (titles with @)", selection: $spike.selectedID) {
                     ForEach(spike.items) { item in
                         Text(item.label).tag(Optional(item.id))
                     }
@@ -40,7 +40,15 @@ struct FireSpikeView: View {
                 Button("Quit") { NSApp.terminate(nil) }
             }
 
-            Text("Log").font(.headline)
+            HStack {
+                Text("Log").font(.headline)
+                Spacer()
+                Button("Copy log") {
+                    NSPasteboard.general.clearContents()
+                    NSPasteboard.general.setString(spike.log.reversed().joined(separator: "\n"), forType: .string)
+                }
+                .disabled(spike.log.isEmpty)
+            }
             ScrollView {
                 VStack(alignment: .leading, spacing: 4) {
                     ForEach(Array(spike.log.enumerated()), id: \.offset) { _, line in

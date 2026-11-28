@@ -70,7 +70,7 @@ final class FireSpike {
         guard EKEventStore.authorizationStatus(for: .reminder) == .fullAccess else { return }
         let predicate = store.predicateForIncompleteReminders(withDueDateStarting: nil, ending: nil, calendars: nil)
         store.fetchReminders(matching: predicate) { @Sendable [weak self] reminders in
-            let list = (reminders ?? []).map { r in
+            let list = (reminders ?? []).filter { ($0.title ?? "").contains("@") }.map { r in
                 Item(id: r.calendarItemIdentifier, label: Self.label(for: r))
             }.sorted { $0.label.localizedCaseInsensitiveCompare($1.label) == .orderedAscending }
             Task { @MainActor in
@@ -91,7 +91,7 @@ final class FireSpike {
         }
         let now = Date()
         let alarmDate = now.addingTimeInterval(TimeInterval(leadSeconds))
-        let before = Self.snapshot(reminder)
+        let before = Self.snapshot(reminder, ignoring: records.map(\.alarmDate))
         let originalDue = reminder.dueDateComponents
 
         reminder.addAlarm(EKAlarm(absoluteDate: alarmDate))
@@ -111,7 +111,7 @@ final class FireSpike {
         add("FIRED “\(reminder.title ?? "")” — alarm at \(Self.time(alarmDate)) (+\(leadSeconds) s)"
             + (useFallbackDueDate ? ", fallback due date set" : "")
             + ". Removing in \(removeAfterSeconds) s.")
-        add("  while alarm exists: \(Self.snapshot(reminder))")
+        add("  while alarm exists: \(Self.snapshot(reminder, ignoring: []))")
 
         let delay = removeAfterSeconds
         Task { [weak self] in
@@ -150,7 +150,7 @@ final class FireSpike {
         } catch {
             add("Cleanup save failed: \(error.localizedDescription)"); return
         }
-        let after = Self.snapshot(reminder)
+        let after = Self.snapshot(reminder, ignoring: records.filter { $0 != record }.map(\.alarmDate))
         add("CLEANED “\(reminder.title ?? "")” — removed \(ours.count) alarm(s). "
             + (after == record.before ? "Reminder is exactly as before ✅" : "Reminder CHANGED ⚠️"))
         if after != record.before {
@@ -162,7 +162,7 @@ final class FireSpike {
     // MARK: Helpers
 
     private func add(_ line: String) {
-        logger.info("\(line, privacy: .public)")
+        logger.notice("\(line, privacy: .public)")
         log.insert("\(Self.time(Date()))  \(line)", at: 0)
     }
 
@@ -187,12 +187,16 @@ final class FireSpike {
     }
 
     /// Fields we care about staying untouched.
-    nonisolated private static func snapshot(_ r: EKReminder) -> String {
+    /// `ignoring`: alarm dates of other test fires still pending, so overlapping tests don't look like changes.
+    nonisolated private static func snapshot(_ r: EKReminder, ignoring: [Date]) -> String {
         let due = r.dueDateComponents.map { c in
             dateOnly(c) + (c.hour.map { String(format: " %02d:%02d", $0, c.minute ?? 0) } ?? " (date only)")
         } ?? "none"
         let start = r.startDateComponents.map(dateOnly) ?? "none"
-        let alarms = (r.alarms ?? []).map { a in
+        let alarms = (r.alarms ?? []).filter { a in
+            guard let d = a.absoluteDate else { return true }
+            return !ignoring.contains { abs($0.timeIntervalSince(d)) <= 1 }
+        }.map { a in
             if let d = a.absoluteDate { return "abs \(time(d))" }
             if a.structuredLocation != nil { return "location" }
             return "rel \(Int(a.relativeOffset))s"
