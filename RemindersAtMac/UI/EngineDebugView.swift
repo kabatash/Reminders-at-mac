@@ -98,15 +98,16 @@ private struct TagsTab: View {
                         Text(tag)
                         Spacer()
                         Button(role: .destructive) { settings.shared.genericTags.removeAll { $0 == tag } } label: { Image(systemName: "minus.circle") }
-                            .buttonStyle(.borderless)
+                            .buttonStyle(.borderless).focusable(false)
                     }
                 }
                 HStack(spacing: 4) {
                     Text("@").foregroundStyle(.secondary)
-                    TextField("new tag, e.g. desk", text: $newTag)
+                    TextField("New tag", text: $newTag, prompt: Text("e.g. desk"))
                         .textFieldStyle(.roundedBorder).labelsHidden().frame(maxWidth: 200)
                         .onSubmit(add)
                     Button("Add", action: add).disabled(TagParser.normalise(newTag).isEmpty)
+                    Text("e.g. @desk").font(.caption).foregroundStyle(.secondary).padding(.leading, 6)
                     Spacer()
                 }
             }
@@ -152,7 +153,7 @@ private struct MacsTab: View {
                             HStack(spacing: 2) {
                                 Text("@" + alias)
                                 Button { settings.removeAlias(alias, fromMac: mac.id) } label: { Image(systemName: "xmark.circle.fill") }
-                                    .buttonStyle(.borderless)
+                                    .buttonStyle(.borderless).focusable(false)
                             }
                             .padding(.horizontal, 6).background(.blue.opacity(0.15), in: Capsule())
                         }
@@ -164,7 +165,7 @@ private struct MacsTab: View {
                     }
                     HStack(spacing: 4) {
                         Text("Add alias  @").foregroundStyle(.secondary)
-                        TextField("e.g. desk", text: Binding(get: { newAlias[mac.id, default: ""] }, set: { newAlias[mac.id] = $0 }))
+                        TextField("New alias", text: Binding(get: { newAlias[mac.id, default: ""] }, set: { newAlias[mac.id] = $0 }), prompt: Text("e.g. desk"))
                             .textFieldStyle(.roundedBorder).labelsHidden().frame(maxWidth: 160)
                             .onSubmit { add(to: mac.id) }
                         Button("Add") { add(to: mac.id) }
