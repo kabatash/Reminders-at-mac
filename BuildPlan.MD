@@ -64,6 +64,8 @@ Then the runtime pieces:
 
 **Done when:** with lists hard-coded, unlocking fires correctly tagged reminders and the alarm is cleaned up.
 
+✅ Done 28 Nov 2026 — 35 unit tests pass; launch check fired 4 tagged reminders (Mac banners + Unforgotten). Unlock trigger still to confirm by hand.
+
 ## Phase 3 — Settings & iCloud sync
 
 - `SettingsStore` (`@Observable`): shared settings in `NSUbiquitousKeyValueStore` (`settings.v1`), per-Mac settings in `UserDefaults` (DESIGN §3).
