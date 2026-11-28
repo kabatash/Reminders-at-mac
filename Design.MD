@@ -60,7 +60,8 @@ Accepted side effect: the alarm syncs through iCloud, so the iPhone/Watch will a
 > - Undated, date-only and future-dated reminders: Reminders fires the alarm on time with a normal banner (macOS may add ~10 s when "Summarise notifications" is on). No temporary due date needed.
 > - Unforgotten picks the alarm up and alerted the Watch on time in every test, including the case below.
 > - Cleanup leaves the reminder exactly as it was.
-> - **Accepted limitation:** if a reminder is overdue and its *own* due-time alert already fired and is still outstanding, the Mac's Reminders (remindd) treats ours as a repeat of that alert and posts it to Notification Centre only (no banner). Unforgotten/Watch still alert. Clicking the old notification doesn't clear this. Not worked around (would mean touching the reminder's own alarms).
+> - **Accepted limitation:** if a reminder is overdue and its *own* due-time alert already fired and is still outstanding, the Mac's Reminders (remindd) treats ours as a repeat of that alert and posts it to Notification Centre only (no banner). Unforgotten/Watch still alert. **Dismissing** the old notification (✕ / swipe) clears it — Reminders marks the reminder's alarms acknowledged and the next fire shows a banner; *clicking* it (opens Reminders) doesn't. Not worked around (would mean touching the reminder's own alarms).
+> - When a reminder's notification is dismissed, Reminders itself may delete our already-fired alarm. Cleanup must treat "our alarm is already gone" as success.
 > - Diagnose with `log show --predicate 'subsystem == "com.apple.reminderkit" AND category == "alarmEngine"'` (bannerBehavior) and `process == "usernoted"` (alertStyle). Check System Settings › Notifications › Reminders first.
 
 ---
