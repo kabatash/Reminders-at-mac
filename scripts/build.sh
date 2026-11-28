@@ -16,5 +16,6 @@ xcodebuild -project RemindersAtMac.xcodeproj -scheme RemindersAtMac -configurati
 if [ "${1:-}" = "run" ]; then
   APP="$DERIVED/Build/Products/Debug/RemindersAtMac.app"
   pkill -x RemindersAtMac 2>/dev/null && sleep 1 || true
-  open "$APP"
+  # Skip the launch check so rebuilding doesn't fire reminders (unlock/wake still work).
+  open "$APP" --args -skipLaunchCheck YES
 fi

@@ -90,6 +90,8 @@ Match the mockup tab by tab.
 
 **Done when:** every control in the mockup works and persists.
 
+✅ Done 28 Nov 2026 — native toolbar-tab window matching the mockup; Launch at login (default on); access banner; `scripts/build.sh run` passes `-skipLaunchCheck YES` so dev relaunches don't fire reminders; `open --args -initialTab N` opens a given tab. Not done: "Shared" pill on lists (EventKit doesn't say whether a Reminders list is shared).
+
 ## Phase 5 — Icon
 
 - Draw the **@ + checkbox** concept (DESIGN §5) as SVG layers: background squircle gradient (blue → indigo), white `@` ring, checkbox + orange tick.

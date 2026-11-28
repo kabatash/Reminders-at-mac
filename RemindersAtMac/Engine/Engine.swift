@@ -1,4 +1,5 @@
 @preconcurrency import EventKit
+import AppKit
 import Foundation
 import Observation
 
@@ -9,20 +10,27 @@ final class Engine {
     struct StatusRow: Identifiable, Equatable {
         let id: String
         let title: String
+        let listTitle: String
+        let due: DateComponents?
         let status: ReminderStatus
     }
 
     let settings: SettingsStore
     let log = ActivityLog()
-    private(set) var hasAccess = ReminderService.hasAccess
+    let loginItem = LoginItem()
+    private(set) var access = EKEventStore.authorizationStatus(for: .reminder)
     private(set) var statuses: [StatusRow] = []
     private(set) var lists: [ListInfo] = []
 
+    var hasAccess: Bool { access == .fullAccess }
+
     /// Called with false when the menu bar icon should look dimmed.
     @ObservationIgnored var onActiveChange: (Bool) -> Void = { _ in }
+    /// Called when the user needs to see Settings (e.g. Reminders access is missing at launch).
+    @ObservationIgnored var onNeedsAttention: () -> Void = {}
     @ObservationIgnored private let service = ReminderService()
     @ObservationIgnored private let monitor = TriggerMonitor()
-    @ObservationIgnored private var storeObserver: NSObjectProtocol?
+    @ObservationIgnored private var observers: [NSObjectProtocol] = []
 
     init(settings: SettingsStore) {
         self.settings = settings
@@ -31,6 +39,7 @@ final class Engine {
     func start() {
         settings.onChange = { [weak self] in Task { await self?.refresh() } }
         settings.start(name: ThisMac.computerName, model: ThisMac.model, networkName: ThisMac.localHostName)
+        loginItem.applyDefault()
 
         monitor.delayMinutes = { [weak self] in self?.settings.shared.delayMinutes ?? 3 }
         monitor.isEnabled = { [weak self] in self?.settings.local.enabled ?? false }
@@ -38,16 +47,38 @@ final class Engine {
             await self?.check(trigger: trigger, at: at, delayed: delayed)
         }
         monitor.onCancelled = { [weak self] trigger, at, reason in
-            self?.log.add(ActivityEntry(date: at, trigger: trigger, outcome: "Cancelled — \(reason.rawValue)", fired: []))
+            self?.log.add(ActivityEntry(date: at, trigger: trigger, outcome: "Cancelled — \(reason.rawValue)", fired: [],
+                                        cancelReason: reason.rawValue))
         }
-        storeObserver = NotificationCenter.default.addObserver(forName: .EKEventStoreChanged, object: nil, queue: .main) { [weak self] _ in
+        observers.append(NotificationCenter.default.addObserver(forName: .EKEventStoreChanged, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { _ = Task { await self?.refresh() } }
-        }
+        })
+        // Coming back from System Settings: pick up a newly granted access or login-item approval.
+        observers.append(NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.loginItem.refresh()
+                _ = Task { await self?.refresh() }
+            }
+        })
         Task {
-            hasAccess = await service.requestAccess()
+            _ = await service.requestAccess()
             await service.resumeCleanup()
             await refresh()
+            if !hasAccess { onNeedsAttention() }
             monitor.start()
+        }
+    }
+
+    func requestAccess() {
+        Task {
+            _ = await service.requestAccess()
+            await refresh()
+        }
+    }
+
+    func openPrivacySettings() {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Reminders") {
+            NSWorkspace.shared.open(url)
         }
     }
 
@@ -56,25 +87,26 @@ final class Engine {
     }
 
     func refresh() async {
-        hasAccess = ReminderService.hasAccess
+        access = EKEventStore.authorizationStatus(for: .reminder)
         onActiveChange(hasAccess && settings.local.enabled)
         lists = await service.availableLists()
         statuses = await service.statuses(config: settings.checkConfig).map {
-            StatusRow(id: $0.0.id, title: $0.0.title, status: $0.1)
+            StatusRow(id: $0.0.id, title: $0.0.title, listTitle: $0.0.listTitle, due: $0.0.due, status: $0.1)
         }
     }
 
     private func check(trigger: Trigger, at: Date, delayed: Int) async {
         guard settings.local.enabled || trigger == .testNow else { return }
         let outcome = await service.runCheck(config: settings.checkConfig)
-        let wait = delayed == 0 ? "Immediately" : "After \(delayed) min"
         var notes: [String] = []
         if !outcome.skipped.isEmpty { notes.append("\(outcome.skipped.count) more not fired (limit \(ReminderService.maxPerCheck) per check)") }
         if !outcome.failed.isEmpty { notes.append("Couldn't fire: " + outcome.failed.joined(separator: ", ")) }
         log.add(ActivityEntry(date: at, trigger: trigger,
-                              outcome: outcome.noAccess ? "No Reminders access" : wait,
+                              outcome: outcome.noAccess ? "No Reminders access" : (delayed == 0 ? "Immediately" : "After \(delayed) min"),
                               fired: outcome.fired,
-                              note: notes.isEmpty ? nil : notes.joined(separator: ". ")))
+                              note: notes.isEmpty ? nil : notes.joined(separator: ". "),
+                              delayMinutes: delayed,
+                              noAccess: outcome.noAccess ? true : nil))
         await refresh()
     }
 }

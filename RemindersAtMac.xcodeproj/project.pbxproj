@@ -15,21 +15,28 @@
 		1C4EDA8505A13F7C8BDDDE2A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7C142314A9DDAA249DAA3296 /* Assets.xcassets */; };
 		1E93268ADA42EAAE50974F7F /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ECD26C06B4957AD982D9351 /* Engine.swift */; };
 		2062EEB6C8D11BF56B70D9CA /* Matcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1DEC4E201C83F9BDFA5AFC2 /* Matcher.swift */; };
+		2EB158A0CF489D8ADB29C0B6 /* TagsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85E3CE83C8219D49A81E6C67 /* TagsTab.swift */; };
 		2F5FEE32C0A841F4C6000ABD /* ThisMac.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C561D6DF71F55608618E731 /* ThisMac.swift */; };
 		3DD91D24CE80A1514FBF064E /* DueRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36DB85EAE1B441325DA986DB /* DueRule.swift */; };
+		42182310B0F7A919942BF807 /* MacsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBAF921AE9BFC9019AC632DA /* MacsTab.swift */; };
 		48EEBD4E15CBF011831F6398 /* ActivityLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57D9BEEA5BF7CE645FCCA9A5 /* ActivityLog.swift */; };
+		4B687EC2E2732288A847B8FE /* LoginItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 680DEF6F8DB08FD2C21A3BD6 /* LoginItem.swift */; };
+		5642FECAC8142C6E97E734D4 /* ListsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 365382AD55776C5F214895A8 /* ListsTab.swift */; };
 		6AD36FB5D7D22EEFBB586F49 /* TagParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = C48D9760A1062176C1F11AE6 /* TagParser.swift */; };
 		72BA70640ED30CDBB6183BBB /* RemindersAtMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0542C84D993E587974F79A6 /* RemindersAtMacApp.swift */; };
 		7D9C362E9434C03CD092BC85 /* TriggerGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DC7755F181D87F13EB21AEC /* TriggerGate.swift */; };
+		952987E21BB8577E279B916D /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA9D641398864343404BDCBA /* SettingsWindowController.swift */; };
 		9897F5C31EF7B29904D7FBC9 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EEA9EB78CB1818959A8D785 /* Settings.swift */; };
 		9B02EC7707A2FEA88FDBCDEF /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 367E0AF1A2BDD1D719A86C2E /* AppDelegate.swift */; };
 		A62060B97E1F5A903B143399 /* TriggerMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D35AF4AA2C5C6CDB81762D2 /* TriggerMonitor.swift */; };
-		A8FB1BE1152084C078214C6B /* EngineDebugView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76167DF1B721BAA442B15B77 /* EngineDebugView.swift */; };
 		AD0F496BEBF27EC870EA123B /* Qualifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = F070BC187D300DE11E3FA568 /* Qualifier.swift */; };
+		B02DFD27EC4E502F012A584C /* GeneralTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F79642B6E9E27D6B83A5328 /* GeneralTab.swift */; };
 		BD7DB02F43633AADF6169DD3 /* AliasDeriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AE21232F8BAA0A079682D13 /* AliasDeriver.swift */; };
 		BE2C49F0A0354F55148AC12C /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C5903F2F7D7EA604471D448 /* SettingsStore.swift */; };
 		CB83ED9CCFB0C9D8198770FD /* CheckConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2654521A79B18F2E22CB37F6 /* CheckConfig.swift */; };
 		F1C2109197D2B0DC38432969 /* Cooldown.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECBDE4B7A28F39BFDA4F58E6 /* Cooldown.swift */; };
+		F2146A4380859362CF64E469 /* ActivityTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA662F5D5634A31859D3F707 /* ActivityTab.swift */; };
+		F33D7FEB7E53FD87DC70BCE7 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8347AC36F0EA6B8BBE15C70F /* Components.swift */; };
 		F9EA9A21C84A130D5ECACDB8 /* ReminderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1027C77D74D7630FBB5E1AC /* ReminderService.swift */; };
 /* End PBXBuildFile section */
 
@@ -46,9 +53,11 @@
 /* Begin PBXFileReference section */
 		0C5903F2F7D7EA604471D448 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
 		0D35AF4AA2C5C6CDB81762D2 /* TriggerMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriggerMonitor.swift; sourceTree = "<group>"; };
+		0F79642B6E9E27D6B83A5328 /* GeneralTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralTab.swift; sourceTree = "<group>"; };
 		2654521A79B18F2E22CB37F6 /* CheckConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckConfig.swift; sourceTree = "<group>"; };
 		2EEA9EB78CB1818959A8D785 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
 		31F976558A3BDCCE02848E1C /* RemindersAtMacTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RemindersAtMacTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		365382AD55776C5F214895A8 /* ListsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListsTab.swift; sourceTree = "<group>"; };
 		367E0AF1A2BDD1D719A86C2E /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		36DB85EAE1B441325DA986DB /* DueRule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DueRule.swift; sourceTree = "<group>"; };
 		4AC9DCF9ED90BE271376C4B1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -56,19 +65,24 @@
 		57D9BEEA5BF7CE645FCCA9A5 /* ActivityLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityLog.swift; sourceTree = "<group>"; };
 		5ECD26C06B4957AD982D9351 /* Engine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine.swift; sourceTree = "<group>"; };
 		663F622AC4DE4DF67463C446 /* RemindersAtMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RemindersAtMac.entitlements; sourceTree = "<group>"; };
+		680DEF6F8DB08FD2C21A3BD6 /* LoginItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItem.swift; sourceTree = "<group>"; };
 		6C561D6DF71F55608618E731 /* ThisMac.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThisMac.swift; sourceTree = "<group>"; };
-		76167DF1B721BAA442B15B77 /* EngineDebugView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineDebugView.swift; sourceTree = "<group>"; };
 		7C142314A9DDAA249DAA3296 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7DC7755F181D87F13EB21AEC /* TriggerGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriggerGate.swift; sourceTree = "<group>"; };
+		8347AC36F0EA6B8BBE15C70F /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		8483ABDB2160EC763FB07240 /* CoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreTests.swift; sourceTree = "<group>"; };
+		85E3CE83C8219D49A81E6C67 /* TagsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagsTab.swift; sourceTree = "<group>"; };
+		AA9D641398864343404BDCBA /* SettingsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowController.swift; sourceTree = "<group>"; };
 		B1027C77D74D7630FBB5E1AC /* ReminderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderService.swift; sourceTree = "<group>"; };
 		C48D9760A1062176C1F11AE6 /* TagParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagParser.swift; sourceTree = "<group>"; };
 		C5F15D46E681190ED93F95B9 /* SettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTests.swift; sourceTree = "<group>"; };
 		C964310950D9587C6A018BC7 /* RemindersAtMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RemindersAtMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DBAF921AE9BFC9019AC632DA /* MacsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacsTab.swift; sourceTree = "<group>"; };
 		E0542C84D993E587974F79A6 /* RemindersAtMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemindersAtMacApp.swift; sourceTree = "<group>"; };
 		E1DEC4E201C83F9BDFA5AFC2 /* Matcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Matcher.swift; sourceTree = "<group>"; };
 		E3AB266D2B7ADDABD66A6820 /* KeyValueStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyValueStore.swift; sourceTree = "<group>"; };
 		E5AF35AA65CEC90A0F406075 /* SmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeTests.swift; sourceTree = "<group>"; };
+		EA662F5D5634A31859D3F707 /* ActivityTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityTab.swift; sourceTree = "<group>"; };
 		ECBDE4B7A28F39BFDA4F58E6 /* Cooldown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cooldown.swift; sourceTree = "<group>"; };
 		F070BC187D300DE11E3FA568 /* Qualifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Qualifier.swift; sourceTree = "<group>"; };
 		F29267C8DA5A498F03BA086E /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
@@ -145,7 +159,13 @@
 		E50C328CA799A0277C1A697D /* UI */ = {
 			isa = PBXGroup;
 			children = (
-				76167DF1B721BAA442B15B77 /* EngineDebugView.swift */,
+				EA662F5D5634A31859D3F707 /* ActivityTab.swift */,
+				8347AC36F0EA6B8BBE15C70F /* Components.swift */,
+				0F79642B6E9E27D6B83A5328 /* GeneralTab.swift */,
+				365382AD55776C5F214895A8 /* ListsTab.swift */,
+				DBAF921AE9BFC9019AC632DA /* MacsTab.swift */,
+				AA9D641398864343404BDCBA /* SettingsWindowController.swift */,
+				85E3CE83C8219D49A81E6C67 /* TagsTab.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -165,6 +185,7 @@
 				57D9BEEA5BF7CE645FCCA9A5 /* ActivityLog.swift */,
 				5ECD26C06B4957AD982D9351 /* Engine.swift */,
 				E3AB266D2B7ADDABD66A6820 /* KeyValueStore.swift */,
+				680DEF6F8DB08FD2C21A3BD6 /* LoginItem.swift */,
 				B1027C77D74D7630FBB5E1AC /* ReminderService.swift */,
 				0C5903F2F7D7EA604471D448 /* SettingsStore.swift */,
 				6C561D6DF71F55608618E731 /* ThisMac.swift */,
@@ -268,21 +289,28 @@
 			buildActionMask = 2147483647;
 			files = (
 				48EEBD4E15CBF011831F6398 /* ActivityLog.swift in Sources */,
+				F2146A4380859362CF64E469 /* ActivityTab.swift in Sources */,
 				BD7DB02F43633AADF6169DD3 /* AliasDeriver.swift in Sources */,
 				9B02EC7707A2FEA88FDBCDEF /* AppDelegate.swift in Sources */,
 				CB83ED9CCFB0C9D8198770FD /* CheckConfig.swift in Sources */,
+				F33D7FEB7E53FD87DC70BCE7 /* Components.swift in Sources */,
 				F1C2109197D2B0DC38432969 /* Cooldown.swift in Sources */,
 				3DD91D24CE80A1514FBF064E /* DueRule.swift in Sources */,
 				1E93268ADA42EAAE50974F7F /* Engine.swift in Sources */,
-				A8FB1BE1152084C078214C6B /* EngineDebugView.swift in Sources */,
+				B02DFD27EC4E502F012A584C /* GeneralTab.swift in Sources */,
 				09DD875A7D198B3B28E80D92 /* KeyValueStore.swift in Sources */,
+				5642FECAC8142C6E97E734D4 /* ListsTab.swift in Sources */,
+				4B687EC2E2732288A847B8FE /* LoginItem.swift in Sources */,
+				42182310B0F7A919942BF807 /* MacsTab.swift in Sources */,
 				2062EEB6C8D11BF56B70D9CA /* Matcher.swift in Sources */,
 				AD0F496BEBF27EC870EA123B /* Qualifier.swift in Sources */,
 				F9EA9A21C84A130D5ECACDB8 /* ReminderService.swift in Sources */,
 				72BA70640ED30CDBB6183BBB /* RemindersAtMacApp.swift in Sources */,
 				9897F5C31EF7B29904D7FBC9 /* Settings.swift in Sources */,
 				BE2C49F0A0354F55148AC12C /* SettingsStore.swift in Sources */,
+				952987E21BB8577E279B916D /* SettingsWindowController.swift in Sources */,
 				6AD36FB5D7D22EEFBB586F49 /* TagParser.swift in Sources */,
+				2EB158A0CF489D8ADB29C0B6 /* TagsTab.swift in Sources */,
 				2F5FEE32C0A841F4C6000ABD /* ThisMac.swift in Sources */,
 				7D9C362E9434C03CD092BC85 /* TriggerGate.swift in Sources */,
 				A62060B97E1F5A903B143399 /* TriggerMonitor.swift in Sources */,

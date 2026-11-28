@@ -32,7 +32,8 @@ final class TriggerMonitor {
         observe(workspace, NSWorkspace.willSleepNotification.rawValue) { $0.cancel(.sleeping) }
         observe(workspace, NSWorkspace.sessionDidBecomeActiveNotification.rawValue) { $0.fire(.sessionActive) }
         observe(workspace, NSWorkspace.sessionDidResignActiveNotification.rawValue) { $0.cancel(.switchedOut) }
-        fire(.launch)
+        // Development relaunches (`scripts/build.sh run`) pass -skipLaunchCheck YES so rebuilding doesn't fire reminders.
+        if !UserDefaults.standard.bool(forKey: "skipLaunchCheck") { fire(.launch) }
     }
 
     /// Test now: skip the delay (cooldown still applies).

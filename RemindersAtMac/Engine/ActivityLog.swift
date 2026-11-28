@@ -11,6 +11,11 @@ struct ActivityEntry: Codable, Identifiable, Equatable, Sendable {
     let outcome: String
     let fired: [String]
     var note: String?
+    // Added in Phase 4 (optional so older saved entries still load).
+    /// Minutes waited before checking (nil = cancelled / not checked).
+    var delayMinutes: Int?
+    var cancelReason: String?
+    var noAccess: Bool?
 }
 
 /// The last 50 entries, kept in UserDefaults (per Mac, never synced).

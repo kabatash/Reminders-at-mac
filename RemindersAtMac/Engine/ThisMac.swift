@@ -15,8 +15,31 @@ enum ThisMac {
         (SCDynamicStoreCopyLocalHostName(nil) as String?) ?? ""
     }
 
+    /// Marketing name, e.g. "Mac mini (2024)", falling back to the model identifier.
+    static var model: String { productName() ?? hardwareModel }
+
+    /// SF Symbol for a Mac of this model name.
+    static func symbol(forModel model: String) -> String {
+        let m = model.lowercased()
+        if m.contains("macbook") { return "laptopcomputer" }
+        if m.contains("mini") { return "macmini" }
+        if m.contains("studio") { return "macstudio" }
+        if m.contains("mac pro") { return "macpro.gen3" }
+        return "desktopcomputer"
+    }
+
+    private static func productName() -> String? {
+        let entry = IORegistryEntryFromPath(kIOMainPortDefault, "IODeviceTree:/product")
+        guard entry != 0 else { return nil }
+        defer { IOObjectRelease(entry) }
+        guard let data = IORegistryEntryCreateCFProperty(entry, "product-name" as CFString, kCFAllocatorDefault, 0)?
+            .takeRetainedValue() as? Data else { return nil }
+        let name = String(decoding: data.prefix { $0 != 0 }, as: UTF8.self).trimmingCharacters(in: .whitespaces)
+        return name.isEmpty ? nil : name
+    }
+
     /// Hardware model identifier, e.g. "Mac16,11".
-    static var model: String {
+    static var hardwareModel: String {
         var size = 0
         sysctlbyname("hw.model", nil, &size, nil, 0)
         guard size > 0 else { return "Mac" }
