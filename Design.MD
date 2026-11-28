@@ -29,6 +29,7 @@ A **check** is triggered by any of:
 - **Delay:** optional wait after the event before checking (setting: Immediately / 1 / 2 / 3 / 5 / 10 / 15 min). Mirrors Unforgotten's location delay.
 - **Cancel:** if the screen locks (`com.apple.screenIsLocked`), the Mac sleeps (`NSWorkspace.willSleepNotification`) or the session resigns before the delay elapses, the pending check is cancelled and logged as such.
 - If "Enabled on this Mac" is off, nothing runs.
+- **Remote access counts as sitting down:** an unlock over Screen Sharing / remote session triggers a check like any other. No special handling: the alert then behaves exactly like a normal reminder's (macOS may silence banners while the display is shared — same as for any reminder).
 
 ### 1.2 Which reminders qualify
 
