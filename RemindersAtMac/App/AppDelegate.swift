@@ -6,10 +6,12 @@ import os
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let logger = Logger(subsystem: "com.kabatash.RemindersAtMac", category: "app")
     private var statusItem: NSStatusItem?
-    private var spikeWindow: NSWindow?
-    private let spike = FireSpike()
+    private var window: NSWindow?
+    private let engine = Engine()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // Unit tests run inside the app: don't start watching or firing reminders there.
+        guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         if let button = item.button {
             let image = NSImage(systemSymbolName: "at", accessibilityDescription: "Reminders@mac")
@@ -19,31 +21,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             button.action = #selector(statusItemClicked)
         }
         statusItem = item
-        logger.info("Launched; status item installed")
-        spike.start()
+        logger.notice("Launched")
+        engine.start()
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        showSpikeWindow()
+        showWindow()
         return true
     }
 
     @objc private func statusItemClicked() {
-        showSpikeWindow()
+        showWindow()
     }
 
-    // Phase 1 only: the throwaway "Fire test" window. Replaced by Settings in Phase 4.
-    private func showSpikeWindow() {
-        if spikeWindow == nil {
-            let window = NSWindow(contentViewController: NSHostingController(rootView: FireSpikeView(spike: spike)))
-            window.title = "Reminders@mac — Fire test"
+    // Phase 2 window; replaced by the Settings window in Phase 4.
+    private func showWindow() {
+        if window == nil {
+            let window = NSWindow(contentViewController: NSHostingController(rootView: EngineDebugView(engine: engine)))
+            window.title = "Reminders@mac"
             window.styleMask = [.titled, .closable, .resizable]
-            window.setContentSize(NSSize(width: 560, height: 600))
             window.isReleasedWhenClosed = false
             window.center()
-            spikeWindow = window
+            self.window = window
         }
         NSApp.activate()
-        spikeWindow?.makeKeyAndOrderFront(nil)
+        window?.makeKeyAndOrderFront(nil)
     }
 }
