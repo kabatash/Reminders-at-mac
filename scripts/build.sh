@@ -12,7 +12,7 @@ xcodegen generate --quiet
 ACTION=build
 [ "${1:-}" = "test" ] && ACTION=test
 xcodebuild -project RemindersAtMac.xcodeproj -scheme RemindersAtMac -configuration Debug \
-  -derivedDataPath "$DERIVED" -destination 'platform=macOS' -allowProvisioningUpdates -quiet "$ACTION"
+  -derivedDataPath "$DERIVED" -destination 'platform=macOS' -allowProvisioningUpdates -allowProvisioningDeviceRegistration -quiet "$ACTION"
 if [ "${1:-}" = "run" ]; then
   APP="$DERIVED/Build/Products/Debug/RemindersAtMac.app"
   pkill -x RemindersAtMac 2>/dev/null || true
